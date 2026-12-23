@@ -1,0 +1,17 @@
+partdown 2
+part "Back strips" {
+  material "Polycarbonate" (density: 0.0012 g/mm3)
+  color "#cfd8e2"
+  made by cut then form
+  or made by laser, material "PETG"
+  // They lead the ball from the turret's hole to the hood, and bend for a large ball
+  sketch plan on yz { line = stroke([[126.4, -57], [126.4, -44], [111.5, -12], [111.5, 3]], width: 1) }
+  middle_strip = extrude(plan, 22, both: true)
+  sketch side_plan on yz(21) { line = stroke([[126.4, -57], [126.4, -44], [111.5, -12], [111.5, 3]], width: 1) }
+  side_strip = extrude(side_plan, 22)
+  other_strip = mirror(side_strip, across: yz)
+  // One foot joins the three strips
+  sketch foot_plan on yz { foot = rect(1, 13, center: [126.4, -50.5]) }
+  foot = extrude(foot_plan, 86, both: true)
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

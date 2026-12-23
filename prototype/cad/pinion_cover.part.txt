@@ -1,0 +1,21 @@
+partdown 2
+part "Turret gear cover" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Meant to keep fingers out of the pinch between the pinion and the ring gear
+  sketch wall_plan on xy(227) {
+    clear = circle(d: 223, center: [0, 66])
+    wall = circle(d: 47, center: [-72, 169.402]) - circle(d: 42.4, center: [-72, 169.402]) - clear
+  }
+  wall = extrude(wall_plan, 17.6)
+  sketch roof_plan on xy(244.4) { roof = circle(d: 47, center: [-72, 169.402]) - circle(d: 214, center: [0, 66]) }
+  roof = extrude(roof_plan, 2)
+  sketch foot_plan on xy(227) { foot = rect(32, 16, center: [-88, 199.5], corner: 3) - circle(d: 42.4, center: [-72, 169.402]) }
+  foot = extrude(foot_plan, 3)
+  screws = hole(foot.top, at: [[-80, 201, 230], [-96, 201, 230]], d: 3.2)
+  frame print_bed = place(roof.end, at: [0, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame screw_seats = axis(screws, at: foot.top)
+}

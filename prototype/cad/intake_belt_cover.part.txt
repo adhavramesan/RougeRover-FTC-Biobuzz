@@ -1,0 +1,20 @@
+partdown 2
+part "Intake belt cover" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Rides on the right arm, between the arm and the side plate
+  sketch plan on yz(129) { outline = slot(from: [-102.5, 134.2], to: [-192, 95], width: 24.4) }
+  cover = extrude(plan, 11)
+  sketch inside_plan on yz(125) { inside = slot(from: [-102.5, 134.2], to: [-192, 95], width: 20.4) - circle(d: 8.6, center: [-120.82, 126.18]) - circle(d: 8.6, center: [-175.78, 102.1]) }
+  hollow = cut(inside_plan, from: -13, depth: 13)
+  shaft_hole = hole(cover.right, at: [140, -102.5, 134.2], d: 9)
+  stop_hole = hole(cover.right, at: [140, -134.55, 120.17], d: 9)
+  // Clears the head of the spacer screw
+  sketch notch_plan on yz(125) { notch = circle(d: 7, center: [-159.5, 124.3]) }
+  notch = cut(notch_plan, from: -6.4, depth: 6.4)
+  screws = hole(cover.start, at: [[129, -120.82, 126.18], [129, -175.78, 102.1]], d: 2.6, depth: 8)
+  frame print_bed = place(cover.right, at: [0, 0])
+  frame pivot = place(origin: [0, -102.5, 134.2], z: [1, 0, 0], x: [0, 1, 0])
+}

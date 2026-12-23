@@ -1,0 +1,16 @@
+partdown 2
+part "Timing belt" {
+  material "Neoprene" (density: 0.00125 g/mm3)
+  color "#62666c"
+  bought
+  designation "GT2 3 mm belt, {width} wide, {centers} centers"
+  param centers: length = 144 in 40..300 "Pulley spacing"
+  param first: length = 11.46 "First pulley radius"
+  param second: length = 11.46 "Second pulley radius"
+  param width: length = 7.6 "Width"
+  sketch plan on yz {
+    loop = slot(from: [0, 0], to: [centers, 0], width: 2 * first + 3, end_width: 2 * second + 3) - slot(from: [0, 0], to: [centers, 0], width: 2 * first, end_width: 2 * second)
+  }
+  belt = extrude(plan, width)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

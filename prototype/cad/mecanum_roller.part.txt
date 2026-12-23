@@ -1,0 +1,11 @@
+partdown 2
+part "Mecanum roller" {
+  material "NBR rubber" (density: 0.0011 g/mm3)
+  color "#6b6f75"
+  bought
+  designation ""
+  // The barrel shape keeps the rolling circle round
+  sketch half on xz { barrel = path([0, -21], line([3.4, -21]), arc([3.4, 21], through: [7, 0]), line([0, 21])) }
+  barrel = revolve(half, axis: y)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

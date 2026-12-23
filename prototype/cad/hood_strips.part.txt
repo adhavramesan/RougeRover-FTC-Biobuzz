@@ -1,0 +1,17 @@
+partdown 2
+part "Hood strips" {
+  material "Polycarbonate" (density: 0.0012 g/mm3)
+  color "#cfd8e2"
+  made by cut then form
+  or made by laser, material "PETG"
+  // Springy strips give way about 19 mm, so both ball sizes fit
+  sketch plan on yz { line = stroke([131.38, 2.293], line([130.68, 13.735]), line([107.584, 32.892]), arc([78.149, 80.926], center: [0, 0], way: ccw), width: 1) }
+  middle_strip = extrude(plan, 22, both: true)
+  sketch side_plan on yz(21) { line = stroke([131.38, 2.293], line([130.68, 13.735]), line([107.584, 32.892]), arc([78.149, 80.926], center: [0, 0], way: ccw), width: 1) }
+  side_strip = extrude(side_plan, 22)
+  other_strip = mirror(side_strip, across: yz)
+  // One foot joins the three strips
+  sketch foot_plan on yz { foot = stroke([131.38, 2.293], line([130.68, 13.735]), width: 1) }
+  foot = extrude(foot_plan, 86, both: true)
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

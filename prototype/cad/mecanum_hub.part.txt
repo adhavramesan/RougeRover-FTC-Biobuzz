@@ -1,0 +1,20 @@
+partdown 2
+part "Mecanum wheel hub" {
+  material "1018 steel"
+  color "#a4aab3"
+  bought
+  designation "REV 75 mm mecanum wheel (REV-45-1655 set)"
+  mass 100 g
+  sketch disc_plan on yz(17.6) {
+    disc = circle(d: 60) - spin(circle(d: 9, center: [15, 0]), count: 6) - ngon(6, across: 5.4)
+  }
+  near_disc = extrude(disc_plan, 2)
+  far_disc = mirror(near_disc, across: yz)
+  sketch hub_plan on yz { hub = circle(d: 22) - circle(d: 16) }
+  hub = extrude(hub_plan, 38, both: true)
+  sketch core_plan on yz { core = circle(d: 17) - ngon(6, across: 5.4) }
+  core = extrude(core_plan, 38, both: true)
+  frame bore = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  param hand: count = 1 in -1..1 "Roller direction"
+  frame rollers = spin(place(origin: [0, 0, 30.5], z: [1, -hand, 0], x: [0, 0, 1]), count: 9, about: x)
+}

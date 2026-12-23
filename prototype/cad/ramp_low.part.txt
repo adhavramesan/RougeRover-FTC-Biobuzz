@@ -1,0 +1,26 @@
+partdown 2
+part "Funnel ramp" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param thick: length = 3 in 2..5 "Floor thickness"
+  param wall_top: length = 92 in 60..95 "Top of the funnel wall"
+  // The floor lifts balls off the field to the steep ramp
+  sketch side_view on yz { floor = polygon([[-195, 8], [-30, 53.3], [-30, 53.3 - thick], [-195, 8 - thick]]) }
+  floor = extrude(side_view, 140.6)
+  // Trim the floor to the funnel shape
+  sketch outside_plan on xy(100) { outside = polygon([[140.6, -147], [54.4, -30], [54.4, -20], [170, -20], [170, -147]]) }
+  trim = cut(outside_plan)
+  // The wall narrows the full width down to one ball
+  sketch wall_plan on xy(3) { wall = polygon([[140.6, -160], [140.6, -147], [54.4, -30], [51.4, -30], [137.6, -147], [137.6, -160]]) }
+  wall = extrude(wall_plan, wall_top - 3)
+  sketch under_plan on yz(70) { under = polygon([[-200, 6.627 - thick], [-20, 56.045 - thick], [-20, -20], [-200, -20]]) }
+  under_trim = cut(under_plan)
+  // Feet stand on the front crossbar
+  sketch foot_plan on xy(37) { feet = rect(16, 14, center: [26, -52.5]) + rect(14, 14, center: [62, -52.5]) }
+  feet = extrude(foot_plan, 6)
+  foot_screws = hole(feet.bottom, at: [[26, 52.5], [62, 52.5]], d: 2.6, depth: 7)
+  frame print_bed = place(floor.start, at: [0, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

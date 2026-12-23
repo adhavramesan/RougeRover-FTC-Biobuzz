@@ -1,0 +1,43 @@
+partdown 2
+part "Side plate" {
+  material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  color "#5b5f66"
+  made by waterjet then drill
+  or made by cnc_router, material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  or made by print, material "PETG", warning "Bends more than carbon and must be split to fit the bed"
+  param thick: length = 3 in 2..5 "Thickness"
+  sketch plan on yz(141) {
+    outline = polygon([[-218, 15], [204, 15], [212, 60], [212, 112], [198, 118], [-56, 118], [-82, 154], [-142, 154], [-170, 104], [-204, 62], [-225, 54], [-225, 22]], corner: 5)
+  }
+  plate = extrude(plan, thick)
+  // Windows take out weight above the rail
+  sketch window_plan on yz(141) {
+    b = polygon([[-150, 66], [-118, 66], [-112, 112], [-128, 106]], corner: 4)
+    c = polygon([[-104, 66], [-52, 66], [-86, 114], [-98, 114]], corner: 4)
+    d1 = polygon([[-34, 66], [-6, 66], [-20, 88]], corner: 3)
+    d2 = polygon([[4, 66], [34, 66], [19, 88]], corner: 3)
+    d3 = polygon([[-6, 88], [8, 88], [1, 77]], corner: 1.5)
+    d4 = polygon([[86, 66], [116, 66], [101, 88]], corner: 3)
+    d5 = polygon([[126, 66], [156, 66], [141, 88]], corner: 3)
+    d6 = polygon([[166, 66], [196, 66], [181, 88]], corner: 3)
+    all = b + c + d1 + d2 + d4 + d5 + d6 + d3
+  }
+  windows = cut(window_plan)
+  // Motor shafts, front axle and intake pivot
+  shaft_holes = hole(plate.right, at: [[144, -145, 37.5], [144, -1, 37.5], [144, 150, 37.5], [144, -102.5, 134.2]], d: 9)
+  bar_holes = hole(plate.right, at: [[144, -52.5, 29.5], [144, 29.5, 29.5], [144, 117.5, 29.5], [144, 190, 29.5]], d: 3.2)
+  // rough: the same 32 mm motor screw circle as the rail
+  motor_holes = hole(plate.right, at: [[144, -12.31, 26.189999999999998], [144, -12.31, 48.81], [144, 10.31, 26.189999999999998], [144, 10.31, 48.81], [144, 138.69, 26.189999999999998], [144, 138.69, 48.81], [144, 161.31, 26.189999999999998], [144, 161.31, 48.81]], d: 3.2)
+  upper_holes = hole(plate.right, at: [[144, 202.5, 97.5], [144, 126, 85.5]], d: 3.2)
+  // Four screws hold the plate's nose tight against the rail
+  nose_holes = hole(plate.right, at: [[144, -192, 53], [144, -176, 53], [144, -192, 29.5], [144, -197, 41.2]], d: 3.2)
+  frame nose_seats = axis(nose_holes, at: plate.left)
+  sign_holes = hole(plate.right, at: [[144, 4, 98], [144, 188, 98]], d: 3.2)
+  // The arm's stop pin slides here, so the intake can rise but not drop
+  sketch stop_plan on yz(141) {
+    stop = stroke([-132.7412, 116.5996], arc([-137.3773, 131.3940], center: [-102.5, 134.2], way: cw), width: 8.6)
+  }
+  stop_slot = cut(stop_plan)
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seats = axis(upper_holes, at: plate.right)
+}

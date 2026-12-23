@@ -1,0 +1,17 @@
+partdown 2
+part "Turret heel" {
+  material "6061-T6"
+  color "#aab0b9"
+  made by saw then drill
+  or made by machine
+  designation "15 x 15 x 3 mm aluminium angle, {length} long"
+  param length: length = 16 in 12..17 "Length"
+  // Short version of the foot. It stops before the strip clamp's screws
+  sketch view on xz { angle = polygon([[0, 0], [15, 0], [15, 3], [3, 3], [3, 15], [0, 15]]) }
+  angle = extrude(view, length, both: true)
+  screw_a = hole(angle.top.near([9, 0, 3]), at: [9, 0, 3], d: 3.2)
+  screw_b = hole(angle.right.near([3, 0, 9]), at: [3, 0, 9], d: 3.2)
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_top = place(origin: [9, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_side = place(origin: [3, 0, 9], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Crossbar" {
+  material "6061-T6"
+  color "#b9bec6"
+  bought
+  designation "REV 15 mm extrusion, cut to {length}"
+  param length: length = 282 in 60..420 "Length"
+  // A 15 mm T-slot profile for M3 screws
+  sketch section on yz(-length / 2) {
+    slot_a = rect(3.2, 4, center: [0, 6.5])
+    pocket = rect(6, 2.4, center: [0, 4.2])
+    outline = rect(15, 15, corner: 0.8) - spin(slot_a + pocket, count: 4) - circle(d: 2.5)
+  }
+  bar = extrude(section, length)
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

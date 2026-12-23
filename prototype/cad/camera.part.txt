@@ -1,0 +1,17 @@
+partdown 2
+part "Webcam" {
+  material "PA12"
+  color "#676c74"
+  bought
+  designation "USB webcam, UVC type"
+  // rough: a generic webcam shape
+  mass 70 g
+  sketch plan on xz { body = slot(from: [-22, 0], to: [22, 0], width: 28) }
+  body = extrude(plan, 22)
+  sketch bezel_plan on body.end { bezel = circle(d: 20) }
+  bezel = extrude(bezel_plan, 3)
+  sketch lens_plan on bezel.end { lens = circle(d: 13) }
+  lens = cut(lens_plan, depth: 2)
+  color lens.floor "#3f74b8"
+  frame back = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

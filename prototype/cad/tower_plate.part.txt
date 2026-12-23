@@ -1,0 +1,43 @@
+partdown 2
+part "Tower plate" {
+  material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  color "#5b5f66"
+  made by waterjet then drill
+  or made by cnc_router, material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  or made by print, material "PETG", warning "Bends more than carbon and must be split to fit the bed"
+  param thick: length = 3 in 2..5 "Thickness"
+  // The fixed tower carries the ramp and, on top, the turret
+  sketch plan on yz(52) { outline = polygon([[1.76, 71.4], [22, 71.4], [22, 40], [46, 40], [46, 70], [214, 70], [222, 140], [222, 224], [-52, 224], [-90, 199], [-82, 180], [-62, 165], [-52, 97], [-29, 97], [-23.08, 51.2]], corner: 5) }
+  plate = extrude(plan, thick)
+  // Two crossbars sit in these notches
+  sketch bar_plan on yz(52) { bars = rect(15.2, 15.2, center: [126, 85.5]) + rect(15.2, 15.2, center: [202.5, 97.5]) }
+  bar_slots = cut(bar_plan)
+  sketch window_plan on yz(52) { windows = slot(from: [-44, 108], to: [-20, 108], width: 9) + slot(from: [-44, 123], to: [-14, 123], width: 9) + slot(from: [-46, 138], to: [-4, 138], width: 9) + polygon([[180, 114], [206, 114], [210, 140], [186, 140]], corner: 4) }
+  windows = cut(window_plan)
+  shaft_holes = hole(plate.right, at: [[55, -37.1, 175.3], [55, 2, 194]], d: 9)
+  // The kicker turns here
+  pivot_hole = hole(plate.right, at: [55, 204, 183.5], d: 7)
+  ramp_holes = hole(plate.right, at: [[55, 20.78, 86.05], [55, 70, 103.3], [55, 112, 103.3]], d: 3.2)
+  guide_holes = hole(plate.right, at: [[55, 66, 135], [55, 66, 205]], d: 3.2)
+  spacer_hole = hole(plate.right, at: [55, 186, 214], d: 3.2)
+  bracket_holes = hole(plate.right, at: [[55, 29.5, 49], [55, -34, 215], [55, 206, 215], [55, 142.5, 85.5], [55, 202.5, 114]], d: 3.2)
+  // rough: lift motor on a 32 mm circle, and the lift belt cover on the other side
+  motor_holes = hole(plate.right, at: [[55, -48.41, 163.99], [55, -48.41, 186.61], [55, -25.79, 163.99], [55, -25.79, 186.61]], d: 3.2)
+  lift_cover_hole = hole(plate.right, at: [55, 17.3, 201.3], d: 3.2)
+  roof_holes = hole(plate.right, at: [[55, -46, 217], [55, -78, 194]], d: 3.2)
+  // rough: hub holes 118 x 82 mm apart, for either hub. Check them on the real hubs
+  hub_holes = hole(plate.right, at: [[55, 15, 122], [55, 133, 122], [55, 15, 204], [55, 133, 204]], d: 3.2)
+  second_hub_holes = hole(plate.right, at: [[55, 41, 122], [55, 159, 122], [55, 41, 204], [55, 159, 204]], d: 3.2)
+  // rough: kicker servo ears, 48.5 x 10 mm apart
+  servo_holes = hole(plate.right, at: [[55, 199, 149.25], [55, 199, 197.75], [55, 209, 149.25], [55, 209, 197.75]], d: 3.2)
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame motor_seats = axis(motor_holes, at: plate.left)
+  frame hub_seats = axis(hub_holes, at: plate.left)
+  frame second_hub_seats = axis(second_hub_holes, at: plate.left)
+  frame servo_seats = axis(servo_holes, at: plate.left)
+  frame lift_cover_seat = axis(lift_cover_hole, at: plate.left)
+  frame roof_seats = axis(roof_holes, at: plate.right)
+  frame ramp_screws = axis(ramp_holes, at: plate.right)
+  frame guide_screws = axis(guide_holes, at: plate.right)
+  frame spacer_screw = axis(spacer_hole, at: plate.right)
+}

@@ -1,0 +1,25 @@
+partdown 2
+part "Drive rail" {
+  material "6061-T6"
+  color "#b9bec6"
+  bought
+  designation "REV 45 mm x 15 mm C channel, 408 mm (REV-41-1762)"
+  param length: length = 408 in 300..430 "Length"
+  param wall: length = 2 "Wall thickness"
+  // The web carries the axles, motors and crossbars
+  sketch section on xz(-length / 2) { outline = rect(15, 45, center: [7.5, 37.5]) - rect(20, 45 - 2 * wall, center: [10 + wall, 37.5]) }
+  channel = extrude(section, length)
+  // Axle bearings and motor shafts pass through here
+  axle_holes = hole(channel.left, at: [[0, -145, 37.5], [0, -1, 37.5], [0, 150, 37.5]], d: 9)
+  // Crossbar screws
+  bar_holes = hole(channel.left, at: [[0, -52.5, 29.5], [0, 29.5, 29.5], [0, 117.5, 29.5], [0, 190, 29.5]], d: 3.2)
+  nose_hole = hole(channel.left, at: [[0, -192, 29.5], [0, -197, 41.2]], d: 3.2)
+  // rough: motor screws on a 32 mm circle. Check a real gearbox before drilling
+  motor_holes = hole(channel.left, at: [[0, -12.31, 26.189999999999998], [0, -12.31, 48.81], [0, 10.31, 26.189999999999998], [0, 10.31, 48.81], [0, 138.69, 26.189999999999998], [0, 138.69, 48.81], [0, 161.31, 26.189999999999998], [0, 161.31, 48.81]], d: 3.2)
+  // rough: a simplified version of REV's hole pattern
+  pattern_holes = hole(channel.left, at: row(from: [192, 53], to: [-192, 53], count: 25), d: 3.2)
+  top_holes = hole(channel.top, at: row(from: [9, -192], to: [9, 192], count: 25), d: 3.2)
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seats = axis(bar_holes, at: channel.right.near([wall, 29.5, 29.5]))
+  frame motor_seats = axis(motor_holes, at: channel.right.near([wall, 29.5, 29.5]))
+}

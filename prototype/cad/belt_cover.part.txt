@@ -1,0 +1,23 @@
+partdown 2
+part "Flywheel belt cover" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Covers the fast belt and carries the flywheel motor
+  let motor_at = [65, 281]
+  sketch plan on yz(55) { outline = slot(from: [-13, 306], to: motor_at, width: 60, end_width: 46) }
+  cover = extrude(plan, 19)
+  // Bosses take screws from inside the launcher plate
+  sketch boss_plan on yz(55) { bosses = circle(d: 9.5, center: [-30.8, 276.4]) + circle(d: 9.5, center: [4.8, 335.6]) + circle(d: 9.5, center: [79.1, 304.6]) }
+  bosses = extrude(boss_plan, 14)
+  boss_screws = hole(bosses.start, at: [[55, -30.8, 276.4], [55, 4.8, 335.6], [55, 79.1, 304.6]], d: 2.6, depth: 11)
+  sketch inside_plan on yz(55) { inside = slot(from: [-13, 306], to: motor_at, width: 54, end_width: 40) }
+  hollow = cut(inside_plan, from: -16, depth: 16)
+  motor_hole = hole(cover.right, at: [[74, 65, 281]], d: 12)
+  motor_screws = hole(cover.right, at: [[74, 52.5, 281], [74, 77.5, 281]], d: 3.2)
+  shaft_window = hole(cover.right, at: [[74, -13, 306]], d: 9)
+  frame print_bed = place(cover.right, at: [0, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame motor_face = place(origin: [74, 65, 281], z: [-1, 0, 0], x: [0, 1, 0])
+}

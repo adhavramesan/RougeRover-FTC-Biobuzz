@@ -1,0 +1,85 @@
+{
+ "title": "Deck knock",
+ "format": "2.118",
+ "target": 2,
+ "maxDeflection_mm": 2,
+ "body": "deck",
+ "dependsOn": [
+  "tower_right",
+  "tower_left",
+  "launcher_right",
+  "turntable",
+  "race_outer"
+ ],
+ "partMaterial": "Carbon fiber plate",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 180319629,
+  "yieldWhenRun": 300,
+  "others": "d1lt7ldv2166136261:067zc,06eft,0qgt3,1andz,1trom,1x84k,2jyfw g7r0v 392g4 0.397 343000 53.5 0 66.7 132,37xz1,3ehae,40nrm,4h9r5,5gjkq,5rez3,65diq,69nc6,7w25x,af1qf,b3mbr jb2vo 50qnd 0.176 308000 0 0 66 230.8,bd1yz,czyni,d9lof,e5pb5,e9to7,en7rl szxsr 7sonu 0.304 255000 53.5 0 29 348,f8usm,fog23,ggw7t,glh4w,gt94r,h1tgr,hasdm,hdsvt,idcta,iftnl,iutab,izt90,l6pb5,mc6it,mfs9b,nuica,ol1jm,p6dbk,rfbev,rrmd8,ry1jk,skqol,skv43,stak5,t3b50,twnlp,uck11,umr4i,uw1bc,vcb97 9xwe6 tntfp 0.127 135000 0 0 66 245.5,wiyr7,wkb8u,xjzb2,z4rq9,ztp37",
+  "touchedWhenRun": [0.59,0,0.58,0,0.58,0.59,0.58,0.59]
+ },
+ "partBox": [
+  [-135,-46,224],
+  [113.5,214,227]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Bracket 1",
+   "faces": [
+    "bracket_holes hole [0,0,1] from [62.4,-35.6,224] to [65.6,-32.4,227] 0t7z-em1k-294-ietg-bc1l-@onuz"
+   ]
+  },
+  {
+   "name": "Bracket 2",
+   "faces": [
+    "bracket_holes hole [0,0,1] from [62.4,204.4,224] to [65.6,207.6,227] 0t7z-seke-294-qgdm-1quz-@1cv8"
+   ]
+  },
+  {
+   "name": "Bracket 3",
+   "faces": [
+    "bracket_holes hole [0,0,1] from [-65.6,-35.6,224] to [-62.4,-32.4,227] 0t7z-lbb2-294-1quz-qgdm-@wf7d"
+   ]
+  },
+  {
+   "name": "Bracket 4",
+   "faces": [
+    "bracket_holes hole [0,0,1] from [-65.6,204.4,224] to [-62.4,207.6,227] 0t7z-bkrc-294-bc1l-ietg-@sv4y"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Race 1",
+   "faces": [
+    "race_holes hole [0,0,1] from [64.87,130.87,224] to [68.07,134.07,227] 0t7z-seke-294-1s9s-gz2y-@rxj4"
+   ],
+   "newtons": [50,0,-66.4]
+  },
+  {
+   "name": "Race 2",
+   "faces": [
+    "race_holes hole [0,0,1] from [-68.07,130.87,224] to [-64.87,134.07,227] 0t7z-bkrc-294-hir9-vvbp-@o26v"
+   ],
+   "newtons": [50,0,57]
+  },
+  {
+   "name": "Race 3",
+   "faces": [
+    "race_holes hole [0,0,1] from [-68.07,-2.07,224] to [-64.87,1.13,227] 0t7z-lbb2-294-gz2y-1s9s-@nmam"
+   ],
+   "newtons": [50,0,57]
+  },
+  {
+   "name": "Race 4",
+   "faces": [
+    "race_holes hole [0,0,1] from [64.87,-2.07,224] to [68.07,1.13,227] 0t7z-em1k-294-vvbp-hir9-@zg2d"
+   ],
+   "newtons": [50,0,-66.4]
+  }
+ ]
+}

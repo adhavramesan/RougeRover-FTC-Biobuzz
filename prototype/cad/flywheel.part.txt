@@ -1,0 +1,21 @@
+partdown 2
+part "Flywheel" {
+  material "Thermoplastic rubber" (density: 0.0011 g/mm3)
+  color "#6a6e75"
+  bought
+  designation "REV 90 mm grip wheel (REV-41-1267)"
+  param d: length = 90 "Diameter"
+  param width: length = 24 "Width"
+  sketch plan on yz {
+    spoke_gap = polygon([[14, -4], [33, -11], [33, 11], [14, 4]], corner: 3)
+    outline = circle(d: d) - spin(spoke_gap, count: 6) - ngon(6, across: 5.1)
+  }
+  wheel = extrude(plan, width, both: true)
+  // Tread grooves
+  sketch groove_plan on xz { groove = rect(2, 3, center: [0, d / 2]) }
+  groove = cut(groove_plan, axis: x)
+  more_grooves = repeat(groove, count: 2, by: [6, 0, 0])
+  other_grooves = mirror(more_grooves, across: yz)
+  color wheel.sides "#767b83"
+  frame bore = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

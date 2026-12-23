@@ -1,0 +1,315 @@
+{
+ "title": "Aim shot",
+ "about": "Turret angle, hood angle and flywheel speed from where the robot stands",
+ "show": "model",
+ "format": "2.118",
+ "headline": "Turn {turnTo:0}°, hood {elev:0}°, {spinNow as spin (rpm):0}",
+ "note": "Estimates. Move the sliders to where the robot stands.",
+ "look": [
+  0.75,
+  0.9,
+  0.7
+ ],
+ "let": {
+  "goalHigh": "1367 mm",
+  "lean": "299 mm",
+  "gx": "aside",
+  "gy": "ahead - lean",
+  "far": "sqrt(gx^2 + gy^2)",
+  "bearing": "atan2(gx, gy)",
+  "raw": "bearing - heading",
+  "turnRaw": "raw - 360 * round(raw / 360)",
+  "turnTo": "max(-120, min(120, turnRaw))",
+  "guessUp": "45 + atan((goalHigh - 349 mm) / far) / 2",
+  "elev": "max(32, min(57, guessUp))",
+  "outHigh": "306 mm + 79 mm * cos(elev)",
+  "outAhead": "79 mm * (1 - sin(elev))",
+  "run": "far - outAhead",
+  "rise": "goalHigh - outHigh",
+  "room": "run * tan(elev) - rise",
+  "fall": "9810 mm/s2",
+  "clean": "sqrt(fall * run^2 / (2 * cos(elev)^2 * max(room, 1 mm)))",
+  "drag": "1 + 0.023 * run / 1000 mm",
+  "shot": "clean * drag * (1 + trim / 100)",
+  "grip": "0.85 / 2",
+  "spinNow": "shot / (grip * flywheel_1.d / 2) * 1 rad",
+  "spinMost": "4000 rpm",
+  "slope": "atan2(clean * sin(elev) - fall * run / (clean * cos(elev)), clean * cos(elev))",
+  "sideways": "abs(gx) / max(gy, 1 mm)",
+  "cannot": "(abs(turnRaw) > 120) + (room < 60 mm) + (spinNow > spinMost * 0.95) + (gy < 200 mm) + (sideways > 1) + (slope > 45)",
+  "px": "outAhead * sin(turnTo)",
+  "py": "66 mm - outAhead * cos(turnTo)",
+  "tx": "far * sin(turnRaw)",
+  "ty": "66 mm - far * cos(turnRaw)"
+ },
+ "rows": [
+  {
+   "name": "In front",
+   "slider": "ahead",
+   "range": [
+    "1000 mm",
+    "3000 mm"
+   ],
+   "start": "1900 mm",
+   "step": "50 mm",
+   "shownAs": "distance",
+   "value": "{ahead as distance}",
+   "note": "From the HIVE's pivot to the middle of the turret, along the field."
+  },
+  {
+   "name": "To the side",
+   "slider": "aside",
+   "range": [
+    "-1200 mm",
+    "1200 mm"
+   ],
+   "start": "600 mm",
+   "step": "50 mm",
+   "shownAs": "distance",
+   "value": "{aside as distance}",
+   "note": "How far the robot is to the right of the HIVE's middle, as you face the HIVE."
+  },
+  {
+   "name": "Robot turned",
+   "slider": "heading",
+   "range": [
+    -180,
+    180
+   ],
+   "start": -60,
+   "step": 5,
+   "value": "{heading:0}°",
+   "note": "0° means the intake faces the HIVE. Above 0, it has turned left."
+  },
+  {
+   "name": "Problems here",
+   "value": "{cannot:0} found",
+   "warn": "cannot",
+   "note": "It counts these: past the turret's stops, too fast, too close, or too far to the side of the CELL's opening."
+  },
+  {
+   "name": "Turret",
+   "parts": [
+    "turntable",
+    "race_inner",
+    "ring_gear_right",
+    "ring_gear_left",
+    "turntable_bolts",
+    "stop_lug",
+    "stop_lug_bolts",
+    "launcher_right",
+    "launcher_left",
+    "fly_shaft",
+    "flywheel_1",
+    "flywheel_2",
+    "fly_pulley",
+    "motor_pulley",
+    "fly_belt",
+    "fly_cover",
+    "fly_motor",
+    "fly_motor_bolt_a",
+    "fly_motor_bolt_b",
+    "fly_cover_bolts",
+    "back_strips",
+    "strip_clamp",
+    "flywheel_guard",
+    "pinion",
+    "hood_servo",
+    "servo_block",
+    "hood_servo_bolts",
+    "spacer_top",
+    "spacer_bolts_right",
+    "spacer_bolts_left",
+    "fly_bearing_1",
+    "fly_bearing_2",
+    "camera_mount",
+    "camera",
+    "camera_bolts",
+    "turret_foot_right",
+    "turret_foot_right_top",
+    "turret_foot_right_side",
+    "turret_foot_left",
+    "turret_foot_left_top",
+    "turret_foot_left_side",
+    "turret_heel_right",
+    "turret_heel_right_top",
+    "turret_heel_right_side",
+    "turret_heel_left",
+    "turret_heel_left_top",
+    "turret_heel_left_side"
+   ],
+   "color": "orange",
+   "value": "{turnTo:0}° of ±120°",
+   "warn": "abs(turnRaw) > 120",
+   "note": "The stops keep its wires from winding up. If this is red, turn the robot."
+  },
+  {
+   "name": "Hood",
+   "parts": [
+    "hood",
+    "hood_strips",
+    "hood_screws",
+    "hood_screws_left"
+   ],
+   "color": "yellow",
+   "value": "{elev:0}° upward",
+   "note": "The angle that needs about the least speed, within the hood's 32° to 57°."
+  },
+  {
+   "name": "Flywheel",
+   "parts": [
+    "flywheel"
+   ],
+   "color": "blue",
+   "value": "{spinNow as spin (rpm):0}",
+   "bar": "min(1, spinNow / spinMost)",
+   "warn": "spinNow > spinMost * 0.95",
+   "note": "Its limit is about 4,000 rpm: a 6,000 rpm motor geared 3 to 2."
+  },
+  {
+   "name": "Ball speed",
+   "value": "{shot / 1000 mm/s:1} m/s",
+   "note": "Assumes the ball leaves at 85% of half the wheel's surface speed, plus a little for air drag on a 25 g POLLEN."
+  },
+  {
+   "name": "Speed trim",
+   "slider": "trim",
+   "range": [
+    -20,
+    30
+   ],
+   "start": 0,
+   "step": 1,
+   "value": "{trim:0}%",
+   "note": "If real shots fall short, raise this until they land. Then use the same number in your code."
+  },
+  {
+   "name": "Aimed at",
+   "value": "{goalHigh as distance} high",
+   "note": "The middle of the raised CELL's opening. The pivot height is from the manual. The CELL's 40° tilt is a guess, so measure the opening on a real HIVE."
+  }
+ ],
+ "moves": [
+  {
+   "parts": [
+    "hood",
+    "hood_strips",
+    "hood_screws",
+    "hood_screws_left"
+   ],
+   "turn": "42 - elev",
+   "axis": "x",
+   "about": [
+    0,
+    -13,
+    306
+   ]
+  },
+  {
+   "parts": [
+    "turntable",
+    "race_inner",
+    "ring_gear_right",
+    "ring_gear_left",
+    "turntable_bolts",
+    "stop_lug",
+    "stop_lug_bolts",
+    "launcher_right",
+    "launcher_left",
+    "fly_shaft",
+    "flywheel_1",
+    "flywheel_2",
+    "fly_pulley",
+    "motor_pulley",
+    "fly_belt",
+    "fly_cover",
+    "fly_motor",
+    "fly_motor_bolt_a",
+    "fly_motor_bolt_b",
+    "fly_cover_bolts",
+    "back_strips",
+    "strip_clamp",
+    "flywheel_guard",
+    "hood",
+    "hood_strips",
+    "hood_screws",
+    "hood_screws_left",
+    "pinion",
+    "hood_servo",
+    "servo_block",
+    "hood_servo_bolts",
+    "spacer_top",
+    "spacer_bolts_right",
+    "spacer_bolts_left",
+    "fly_bearing_1",
+    "fly_bearing_2",
+    "camera_mount",
+    "camera",
+    "camera_bolts",
+    "turret_foot_right",
+    "turret_foot_right_top",
+    "turret_foot_right_side",
+    "turret_foot_left",
+    "turret_foot_left_top",
+    "turret_foot_left_side",
+    "turret_heel_right",
+    "turret_heel_right_top",
+    "turret_heel_right_side",
+    "turret_heel_left",
+    "turret_heel_left_top",
+    "turret_heel_left_side"
+   ],
+   "turn": "turnTo",
+   "axis": "z",
+   "about": [
+    0,
+    66,
+    0
+   ]
+  },
+  {
+   "parts": [
+    "turret_pinion",
+    "turret_shaft"
+   ],
+   "turn": "-6 * turnTo",
+   "axis": "z",
+   "about": [
+    -72,
+    169.402,
+    0
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "path": [
+    "(outAhead + run * t) * sin(turnTo)",
+    "66 mm - (outAhead + run * t) * cos(turnTo)",
+    "outHigh + run * t * tan(elev) - fall * (run * t)^2 / (2 * clean^2 * cos(elev)^2)"
+   ],
+   "speed": "shot",
+   "lines": 3,
+   "color": "#f2b91d"
+  }
+ ],
+ "charts": [
+  {
+   "name": "Flywheel speed for this spot",
+   "shownAs": "spin (rpm)",
+   "x": "ahead",
+   "label": "In front of the HIVE",
+   "lines": [
+    {
+     "name": "Needed",
+     "y": "if(room > 60 mm, spinNow)"
+    },
+    {
+     "name": "Limit",
+     "y": "spinMost",
+     "dashed": true
+    }
+   ]
+  }
+ ]
+}

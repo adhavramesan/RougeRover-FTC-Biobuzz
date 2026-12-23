@@ -1,0 +1,16 @@
+partdown 2
+part "Smart servo" {
+  material "PA12"
+  color "#6b7077"
+  bought
+  designation "REV Smart Robot Servo V2 (REV-41-3334)"
+  mass 58 g
+  // rough: standard servo size. The shaft points toward the frame's z
+  sketch body_plan on xy { body = rect(40, 20, center: [-10, 0], corner: 1) }
+  body = extrude(body_plan, 36, down: true)
+  sketch ear_plan on xy(-9) { ears = rect(54, 18, center: [-10, 0], corner: 2) - repeat(circle(d: 4.2), at: grid(center: [-10, 0], count: [2, 2], step: [48.5, 10])) }
+  ears = extrude(ear_plan, 2.5, down: true)
+  sketch shaft_plan on xy { shaft = circle(d: 5.8) }
+  shaft = extrude(shaft_plan, 12)
+  frame shaft_base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

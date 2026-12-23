@@ -1,0 +1,12 @@
+partdown 2
+part "Turret pinion" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param backlash: length = 0.15 in 0.05..0.4 "Tooth play"
+  sketch plan on xy { teeth = gear(24, module: 1.5, backlash: backlash, turn: 3.9496 deg) - ngon(6, across: 5.1) }
+  pinion = extrude(plan, 8)
+  frame print_bed = place(pinion.start, at: [0, 0])
+  frame bore = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

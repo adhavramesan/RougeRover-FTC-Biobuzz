@@ -1,0 +1,31 @@
+partdown 2
+part "Battery tray" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param floor_thick: length = 4 in 3..6 "Floor thickness"
+  // The battery slides in and out from the back of the robot
+  sketch plan on xy(40) { floor = rect(73, 174, center: [0, 111], corner: 3) }
+  floor = extrude(plan, floor_thick)
+  // Side walls lean over the battery's top edges to hold it down
+  sketch wall_plan on xz(-41) { wall = polygon([[33.5, 42], [36.5, 42], [36.5, 75], [30, 75], [30, 74.4], [33.5, 71]]) }
+  wall = extrude(wall_plan, 140.5, down: true)
+  other_wall = mirror(wall, across: yz)
+  sketch stop_plan on xy(42) { stop = rect(73, 3.5, center: [0, 42.75]) }
+  stop = extrude(stop_plan, 33)
+  // Gaps leave room for the back motors' plugs and save plastic
+  sketch gap_plan on yz { gaps = rect(24, 18, center: [70, 55], corner: 3) + rect(24, 18, center: [110, 55], corner: 3) + rect(26, 18, center: [150, 55], corner: 3) }
+  gaps = cut(gap_plan, depth: 100, both: true)
+  // The latch pivots on one block and drops into the other
+  sketch block_plan on xy(40) { blocks = rect(12, 11, center: [40, 176]) + rect(12, 11, center: [-40, 176]) }
+  blocks = extrude(block_plan, 26)
+  sketch hook_plan on yz(-46) { hook = polygon([[181, 40], [189.5, 40], [189.5, 57], [186.8, 57], [186.8, 51.8], [181, 51.8]]) }
+  hook = extrude(hook_plan, 12)
+  latch_screw = hole(blocks.back.near([40, 181.5, 58]), at: [40, 181.5, 58], d: 2.6, depth: 9)
+  screws = hole(floor.top, at: [[-20, 29.5, 44], [20, 29.5, 44], [-20, 117.5, 44], [20, 117.5, 44], [-20, 190, 44], [20, 190, 44]], d: 3.2)
+  sketch head_plan on xy(40 + floor_thick) { heads = repeat(circle(d: 6.6), at: [[-20, 29.5], [20, 29.5], [-20, 117.5], [20, 117.5], [-20, 190], [20, 190]]) }
+  heads = cut(head_plan, depth: 2.2)
+  frame print_bed = place(floor.bottom, at: [0, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

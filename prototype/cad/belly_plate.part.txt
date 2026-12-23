@@ -1,0 +1,19 @@
+partdown 2
+part "Belly plate" {
+  material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  color "#5b5f66"
+  made by waterjet then drill
+  or made by cnc_router, material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  or made by print, material "PETG", warning "Bends more than carbon and must be split to fit the bed"
+  param thick: length = 3 in 2..5 "Thickness"
+  sketch plan on xy(37) {
+    window = polygon([[84, 44], [124, 44], [124, 104], [84, 104]], corner: 8)
+    outline = rect(280, 104, center: [0, 73.5], corner: 4) - window - mirror(window, across: y) + rect(74, 84, center: [0, 156], corner: 3)
+  }
+  plate = extrude(plan, thick)
+  screws = hole(plate.top, at: grid(center: [0, 73.5], count: [2, 2], step: [240, 88]), d: 3.2)
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tray_holes = hole(plate.top, at: [[-20, 29.5, 40], [20, 29.5, 40], [-20, 117.5, 40], [20, 117.5, 40], [-20, 190, 40], [20, 190, 40]], d: 3.2)
+  foot_holes = hole(plate.top, at: [[64, 29.5, 40], [-64, 29.5, 40]], d: 3.2)
+  frame screw_seats = axis(screws, at: plate.top)
+}

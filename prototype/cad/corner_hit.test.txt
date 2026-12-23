@@ -1,0 +1,60 @@
+{
+ "title": "Corner hit",
+ "format": "2.118",
+ "target": 2,
+ "maxDeflection_mm": 5,
+ "body": "side_right",
+ "dependsOn": [
+  "rail_right_in",
+  "crossbar_1",
+  "motor_front_right"
+ ],
+ "partMaterial": "Carbon fiber plate",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 180319629,
+  "yieldWhenRun": 300,
+  "others": "d1lt7ldv2166136261:067zc,06eft,0qgt3,1andz mdzp1 96w5k 0.792 486000 168.2 0 59.1 58.8,1trom,1x84k,2jyfw,37xz1,3ehae,40nrm,4h9r5,5gjkq,5rez3,65diq,69nc6,7w25x,af1qf,b3mbr,bd1yz,czyni,d9lof,e5pb5,e9to7,en7rl,f8usm,fog23,ggw7t,glh4w,gt94r,h1tgr,hasdm,hdsvt,idcta 914np x3ni1 2.15 697000 131.2 -21.2 52.2 65.1,iftnl,iutab,izt90,l6pb5,mc6it,mfs9b,nuica,ol1jm,p6dbk,rfbev,rrmd8,ry1jk,skqol,skv43,stak5,t3b50 yek5j no7kv 0.609 1100000 183 0 0 37.5,twnlp,uck11,umr4i,uw1bc,v4w4a,vcb97,wiyr7,wkb8u,xjzb2,z4rq9,ztp37",
+  "touchedWhenRun": [0.75,1,1,0]
+ },
+ "partBox": [
+  [141,-225,15],
+  [144,212,154]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Nose screws",
+   "faces": [
+    "nose_holes hole [-1,0,0] from [141,-193.6,51.4] to [144,-190.4,54.6] 0t7z-fkgj-294-2adk-eeuz-@mtv6",
+    "nose_holes hole [-1,0,0] from [141,-177.6,51.4] to [144,-174.4,54.6] 0t7z-i4g9-294-ccn4-2adk-@upmx",
+    "nose_holes hole [-1,0,0] from [141,-193.6,27.9] to [144,-190.4,31.1] 0t7z-nbtd-294-2adk-ccn4-@2jlg",
+    "nose_holes hole [-1,0,0] from [141,-198.6,39.6] to [144,-195.4,42.8] 0t7z-b0ih-294-j6ot-ccn4-@sogr"
+   ]
+  },
+  {
+   "name": "Bar screw",
+   "faces": [
+    "bar_holes hole [-1,0,0] from [141,-54.1,27.9] to [144,-50.9,31.1] 0t7z-lbb2-294-k0en-6pvp-@owhu"
+   ]
+  },
+  {
+   "name": "Motor screws",
+   "faces": [
+    "motor_holes hole [-1,0,0] from [141,-13.91,24.59] to [144,-10.71,27.79] 0t7z-jq2y-294-sbl8-z2he-@n816",
+    "motor_holes hole [-1,0,0] from [141,-13.91,47.21] to [144,-10.71,50.41] 0t7z-f0ke-294-9rch-zwd7-@od6p"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hit",
+   "faces": [
+    "plate flat [0,-1,0] from [141,-225,24.07] to [144,-225,50.55] 0t7z-lpm3-100-@7elx"
+   ],
+   "newtons": [-160,600,0]
+  }
+ ]
+}

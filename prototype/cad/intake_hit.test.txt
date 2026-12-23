@@ -1,0 +1,50 @@
+{
+ "title": "Intake hit",
+ "format": "2.118",
+ "target": 2,
+ "maxDeflection_mm": 3,
+ "body": "arm_right",
+ "dependsOn": [
+  "side_right",
+  "stop_post_right",
+  "intake_spacer",
+  "arm_left"
+ ],
+ "partMaterial": "Carbon fiber plate",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 180319629,
+  "yieldWhenRun": 300,
+  "others": "d1lt7ldv2166136261:067zc,06eft,0qgt3,1andz,1trom,1x84k,2jyfw,37xz1,3ehae,40nrm,4h9r5,5gjkq,5rez3,65diq,69nc6,7w25x,af1qf,b3mbr,bd1yz,czyni,d9lof,e5pb5,e9to7,en7rl,f8usm,fog23 zcuh2 tntfp 0.0223 32300 0 -127 -147.3 114.6,ggw7t,glh4w,gt94r,h1tgr nj98x jhgvq 0.0645 31300 198.6 0 -39.2 203.6,hasdm,hdsvt,idcta,iftnl,iutab,izt90,l6pb5,mc6it,mfs9b,nuica,ol1jm,p6dbk rzodv 7sonu 0.39 364000 142.5 0 -6.5 84.5,rfbev,rrmd8,ry1jk,skqol,skv43,stak5,t3b50,twnlp,uck11,umr4i,uw1bc,v4w4a,vcb97,wiyr7,wkb8u,xjzb2,z4rq9,ztp37"
+ },
+ "partBox": [
+  [125,-206.5,80.5],
+  [129,-88,148.7]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Lift shaft",
+   "faces": [
+    "shaft_holes hole [-1,0,0] from [125,-107,129.7] to [129,-98,138.7] 0t7z-n300-139-tnr7-@bzhr"
+   ]
+  },
+  {
+   "name": "Stop post",
+   "faces": [
+    "stop_hole hole [-1,0,0] from [125,-136.15,118.57] to [129,-132.95,121.77] 0t7z-lpm3-314-@kgvw"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Roller",
+   "faces": [
+    "shaft_holes hole [-1,0,0] from [125,-196.5,90.5] to [129,-187.5,99.5] 0t7z-m3x4-139-53wj-@h6ew"
+   ],
+   "newtons": [-54,320,0]
+  }
+ ]
+}

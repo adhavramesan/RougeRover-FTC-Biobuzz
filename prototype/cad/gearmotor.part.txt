@@ -1,0 +1,28 @@
+partdown 2
+part "Gearmotor" {
+  material "1018 steel"
+  color "#8d939c"
+  bought
+  designation "REV HD Hex Motor with UltraPlanetary gearbox (REV-41-1600)"
+  // rough: gearbox length and mass are estimates
+  mass 430 g
+  param bore_depth: length = 20 in 12..30 "Depth of the hex output"
+  sketch gear_plan on xy { box = circle(d: 38) & rect(36.4, 36.4, corner: 4) }
+  gearbox = extrude(gear_plan, 44, down: true)
+  sketch ring_plan on xy(-13) { grooves = circle(d: 50) - circle(d: 35) }
+  groove_a = cut(ring_plan, depth: 1.2)
+  groove_b = repeat(groove_a, count: 3, by: [0, 0, -12])
+  sketch can_plan on xy(-44) { can = circle(d: 37) }
+  can = extrude(can_plan, 58, down: true)
+  can_rim = chamfer(edges(can.end, can.sides), 1.5)
+  sketch vent_plan on can.end { vents = spin(slot(from: [9, 0], to: [13, 0], width: 3), count: 6) }
+  vents = cut(vent_plan, depth: 2)
+  // The output takes a 5 mm hex shaft. Its hex turns with the shaft, so only a round clearance is drawn
+  sketch bore_plan on gearbox.start { clear = circle(d: 6.1) }
+  bore = cut(bore_plan, depth: bore_depth)
+  // rough: four M3 holes on a 32 mm circle
+  mount_holes = hole(gearbox.start, at: [[-11.31, -11.31], [-11.31, 11.31], [11.31, -11.31], [11.31, 11.31]], d: 2.6, depth: 7)
+  color can.sides "#5f646c"
+  color can.end "#5f646c"
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
