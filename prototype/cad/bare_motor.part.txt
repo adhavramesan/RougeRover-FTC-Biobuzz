@@ -1,0 +1,20 @@
+partdown 2
+part "Flywheel motor" {
+  material "1018 steel"
+  color "#8d939c"
+  bought
+  designation "REV HD Hex Motor, no gearbox (REV-41-1291)"
+  mass 234 g
+  param shaft_length: length = 16 "Shaft beyond the face"
+  sketch can_plan on xy { can = circle(d: 37) }
+  can = extrude(can_plan, 60, down: true)
+  can_rim = chamfer(edges(can.end, can.sides), 1.5)
+  sketch vent_plan on can.end { vents = spin(slot(from: [9, 0], to: [13, 0], width: 3), count: 6) }
+  vents = cut(vent_plan, depth: 2)
+  sketch shaft_plan on xy { round_shaft = circle(d: 5) }
+  shaft = extrude(shaft_plan, shaft_length)
+  // rough: two M3 holes 25 mm apart
+  mount_holes = hole(can.start, at: [[-12.5, 0], [12.5, 0]], d: 2.6, depth: 5)
+  color can.sides "#5f646c"
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

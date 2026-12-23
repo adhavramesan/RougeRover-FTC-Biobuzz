@@ -1,0 +1,20 @@
+partdown 2
+part "Lift belt cover" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Meant to keep fingers and wires off both lift belts
+  sketch upper_plan on yz(55) { upper = slot(from: [-37.1, 175.3], to: [2, 194], width: 27) }
+  upper = extrude(upper_plan, 24)
+  sketch lower_plan on yz(63) { lower = slot(from: [-102.5, 134.2], to: [-37.1, 175.3], width: 27) }
+  lower = extrude(lower_plan, 16)
+  sketch boss_plan on yz(55) { bosses = circle(d: 9.5, center: [-25.79, 163.99]) + circle(d: 9.5, center: [-48.41, 186.61]) + circle(d: 9.5, center: [17.3, 201.3]) }
+  bosses = extrude(boss_plan, 12)
+  sketch inside_plan on yz(50) { inside = slot(from: [-102.5, 134.2], to: [-37.1, 175.3], width: 22) + slot(from: [-37.1, 175.3], to: [2, 194], width: 22) }
+  hollow = cut(inside_plan, from: -26.6, depth: 26.6)
+  shaft_hole = hole(lower.right, at: [79, -102.5, 134.2], d: 9)
+  screws = hole(bosses.start, at: [[55, -25.79, 163.99], [55, -48.41, 186.61], [55, 17.3, 201.3]], d: 2.6, depth: 10)
+  frame print_bed = place(lower.right, at: [0, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

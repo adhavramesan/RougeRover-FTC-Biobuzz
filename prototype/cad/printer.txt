@@ -1,0 +1,1 @@
+{"name": "Dremel DigiLab 3D45", "bed": [254, 152, 170]}

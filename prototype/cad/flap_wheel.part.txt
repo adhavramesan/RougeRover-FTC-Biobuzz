@@ -1,0 +1,16 @@
+partdown 2
+part "Flap wheel" {
+  material "Thermoplastic rubber" (density: 0.0011 g/mm3)
+  color "#f26a1b"
+  bought
+  designation "REV flap wheel (REV-41-2702), trimmed to {d}"
+  // rough: flap shape and trimmed size are assumed
+  param d: length = 72 in 56..90 "Diameter over the flaps"
+  sketch plan on yz {
+    hub = circle(d: 20)
+    flap = stroke([7, 0], arc([d / 2 - 1.2, 7], through: [22, 1]), width: 2.2)
+    outline = hub + spin(flap, count: 8) - ngon(6, across: 5.1)
+  }
+  wheel = extrude(plan, 14, both: true)
+  frame bore = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Compliant intake wheel" {
+  material "Silicone rubber" (density: 0.00115 g/mm3)
+  color "#f26a1b"
+  bought
+  designation "60 mm compliant wheel, 5 mm hex bore"
+  param d: length = 60 in 50..75 "Diameter"
+  // Soft spokes fold when a ball goes under
+  sketch plan on yz {
+    gap = polygon([[11, -2], [23, -6.5], [23, 3.5], [11, 2.2]], corner: 1.5)
+    outline = circle(d: d) - spin(gap, count: 9) - ngon(6, across: 5.1) - spin(circle(d: 3, center: [d / 2, 0]), count: 24)
+  }
+  wheel = extrude(plan, 14, both: true)
+  frame bore = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

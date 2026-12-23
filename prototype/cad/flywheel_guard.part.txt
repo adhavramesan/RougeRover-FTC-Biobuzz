@@ -1,0 +1,16 @@
+partdown 2
+part "Flywheel guard" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 103.6 "Width"
+  // Meant to keep fingers off the front of the spinning wheel
+  sketch plan on yz { shield = path([-4.445, 50.806], arc([-49.262, -13.2], center: [0, 0], way: ccw), line([-46.364, -12.423]), arc([-4.1835, 47.8174], center: [0, 0], way: cw))
+    outline = shield + circle(d: 9, center: [-9.377, 53.18]) + circle(d: 9, center: [-53.18, -9.377]) }
+  shield = extrude(plan, width, both: true)
+  screws = hole(shield.end, at: [[52, -9.377, 53.18], [52, -53.18, -9.377]], d: 2.6, depth: 14)
+  other_screws = hole(shield.start, at: [[-52, -9.377, 53.18], [-52, -53.18, -9.377]], d: 2.6, depth: 14)
+  frame print_bed = place(shield.start, at: [0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

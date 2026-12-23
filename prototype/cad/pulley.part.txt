@@ -1,0 +1,17 @@
+partdown 2
+part "Belt pulley" {
+  material "6061-T6"
+  color "#aab0b9"
+  bought
+  designation "GT2 3 mm timing pulley, 5 mm hex bore"
+  param radius: length = 7.6 in 5..40 "Belt radius"
+  param width: length = 8 "Belt width"
+  param bore: length = 5.1 "Bore across flats"
+  sketch core_plan on yz { core = circle(r: radius) - ngon(6, across: bore) }
+  core = extrude(core_plan, width)
+  sketch flange_plan on yz { flange = circle(r: radius + 1.8) - ngon(6, across: bore) }
+  outer_flange = extrude(flange_plan, 0.9, from: width)
+  sketch inner_plan on yz { flange = circle(r: radius + 1.8) - ngon(6, across: bore) }
+  inner_flange = extrude(inner_plan, 0.9, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

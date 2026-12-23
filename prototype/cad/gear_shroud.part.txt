@@ -1,0 +1,19 @@
+partdown 2
+part "Turret gear shroud" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Half of a fixed ring, meant to keep fingers off the turret's gear all the way round
+  sketch half_section on xz { shell = polygon([[107, 246], [113.5, 246], [113.5, 227], [103, 227], [103, 227.8], [111.5, 236.3], [111.5, 244.5], [107, 244.5]]) }
+  shell = revolve(half_section, axis: y, angle: 180 deg)
+  // Bosses take screws from under the deck
+  sketch boss_plan on xy(227) { bosses = circle(d: 9, center: [53.600, -92.838]) + circle(d: 9, center: [-50.327, -94.652]) + circle(d: 9, center: [-106.157, -14.919]) }
+  bosses = extrude(boss_plan, 8)
+  // The pinion has its own cover here
+  sketch gap_plan on xy { gap = circle(d: 48, center: [126, 0]) }
+  pinion_gap = cut(gap_plan)
+  screws = hole(bosses.bottom, at: [[53.600, -92.838, 227], [-50.327, -94.652, 227], [-106.157, -14.919, 227]], d: 2.6, depth: 7)
+  frame print_bed = place(shell.top, at: [0, -57])
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

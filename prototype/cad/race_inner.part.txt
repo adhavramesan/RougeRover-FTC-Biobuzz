@@ -1,0 +1,15 @@
+partdown 2
+part "Ring bearing, inner race" {
+  material "6061-T6"
+  color "#c9ced5"
+  bought
+  designation ""
+  // Sits 0.8 mm above the deck, so it can turn without rubbing
+  // rough: a common 200 mm size. Measure yours, then drill and tap M3
+  param high: length = 7.7 in 6..9 "Height"
+  sketch plan on xy(227.8) { race = circle(d: 169, center: [0, 66]) - circle(d: 140, center: [0, 66]) }
+  race = extrude(plan, high)
+  soft = chamfer(edges(race.top, race.sides), 0.6)
+  screws = hole(race.top, at: [[77.0, 66.0, 235.5], [38.5, 132.684, 235.5], [-38.5, 132.684, 235.5], [-77.0, 66.0, 235.5], [-38.5, -0.684, 235.5], [38.5, -0.684, 235.5]], d: 2.6)
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

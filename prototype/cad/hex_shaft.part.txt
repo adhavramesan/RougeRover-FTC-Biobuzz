@@ -1,0 +1,13 @@
+partdown 2
+part "Hex shaft" {
+  material "304 stainless"
+  color "#c9cdd3"
+  bought
+  designation "5 mm hex shaft, cut to {length}"
+  param length: length = 80 in 20..400 "Length"
+  sketch plan on yz { hex = ngon(6, across: 5) }
+  shaft = extrude(plan, length)
+  tips = chamfer(edges(shaft.start + shaft.end, shaft.sides), 0.4)
+  // The end toward -X
+  frame end = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

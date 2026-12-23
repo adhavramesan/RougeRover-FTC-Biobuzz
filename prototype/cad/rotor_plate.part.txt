@@ -1,0 +1,19 @@
+partdown 2
+part "Turntable" {
+  material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  color "#5b5f66"
+  made by waterjet then drill
+  or made by cnc_router, material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  or made by print, material "PETG", warning "Bends more than carbon and must be split to fit the bed"
+  param thick: length = 3 in 3..5 "Thickness"
+  // Everything on this plate turns with the turret
+  sketch plan on xy(244) { outline = circle(d: 212, center: [0, 66]) - circle(d: 106, center: [0, 66]) }
+  plate = extrude(plan, thick)
+  race_holes = hole(plate.top, at: [[77.0, 66.0, 247], [38.5, 132.684, 247], [-38.5, 132.684, 247], [-77.0, 66.0, 247], [-38.5, -0.684, 247], [38.5, -0.684, 247]], d: 3.2)
+  bracket_holes = hole(plate.top, at: [[64, -12, 247], [64, 20, 247], [64, 108, 247], [-64, -12, 247], [-64, 20, 247], [-64, 108, 247]], d: 3.2)
+  lug_holes = hole(plate.top, at: [[-6.001, 4.794, 247], [6.001, 4.794, 247]], d: 3.2)
+  frame race_screws = axis(race_holes, at: plate.top)
+  frame lug_screws = axis(lug_holes, at: plate.top)
+  frame spin_axis = place(origin: [0, 66, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

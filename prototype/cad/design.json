@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T09:45:00Z"
+ },
+ "title": "BIOBUZZ competition robot",
+ "units": "engineering",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Aim shot",
+   "about": "Turret angle, hood and speed"
+  },
+  {
+   "title": "Try it",
+   "about": "Turn, aim and shoot at the HIVE"
+  },
+  {
+   "title": "Build it",
+   "about": "Print, cut and bolt it in order"
+  },
+  {
+   "title": "Compare weight",
+   "about": "Carbon plates against aluminium"
+  }
+ ]
+}

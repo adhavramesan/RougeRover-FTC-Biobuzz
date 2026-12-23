@@ -1,0 +1,44 @@
+{
+ "title": "Turret stop",
+ "format": "2.118",
+ "target": 2,
+ "maxDeflection_mm": 1,
+ "body": "stop_1",
+ "dependsOn": [
+  "turret_motor",
+  "ring_gear_right",
+  "deck",
+  "stop_lug"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "d1lt7ldv2166136261:067zc,06eft,0qgt3,1andz,1trom,1x84k,2jyfw,37xz1,3ehae,40nrm,4h9r5,5gjkq,5rez3,65diq,69nc6,7w25x,af1qf,b3mbr,bd1yz,czyni,d9lof,e5pb5,e9to7,en7rl,f8usm,fog23,ggw7t,glh4w,gt94r,h1tgr,hasdm,hdsvt,idcta,iftnl,iutab,izt90,l6pb5,mc6it,mfs9b p0ah7 tntfp 0.2 262000 0 19.8 138.3 -23,nuica,ol1jm hobwx 7sonu 0 0 57.6 -17.8 10.6 8.5,p6dbk,rfbev,rrmd8,ry1jk,skqol,skv43,stak5,t3b50,twnlp,uck11,umr4i,uw1bc,v4w4a sdsrt uyjov 0.169 384000 0 7 19.8 -1.5,vcb97,wiyr7,wkb8u,xjzb2 bfvor 3spls 0.227 908000 54.7 0 0 12.8,z4rq9,ztp37",
+  "touchedWhenRun": [1,0.54]
+ },
+ "partBox": [
+  [53.42,-11.63,0],
+  [69,11.63,14]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Deck",
+   "faces": [
+    "block flat [0,0,-1] from [53.42,-11.63,0] to [69,11.63,0] 0t7z-lpm3-82-@lbxk"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lug",
+   "faces": [
+    "block flat [-0.17,0.99,0] from [53.42,9.13,0] to [68.01,11.63,14] 0t7z-lpm3-101-@p0r6"
+   ],
+   "newtons": [0,-320,0],
+   "supports": false
+  }
+ ]
+}

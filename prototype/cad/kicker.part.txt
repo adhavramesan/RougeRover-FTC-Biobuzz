@@ -1,0 +1,27 @@
+partdown 2
+part "Ball kicker" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param reach: length = 150 in 145..152 "Arm length"
+  param cup: length = 42 in 38..44 "Cup width"
+  // The bent arm stays below the seat until it lifts
+  sketch arm_plan on yz { arm = stroke([[0, 0], [-60, -20], [-128, -20], [-reach, -11]], width: 12) }
+  arm = extrude(arm_plan, 12, both: true)
+  // A shallow cup centers either ball size
+  sketch cup_plan on xy { disc = circle(d: cup, center: [0, -reach]) }
+  cup_disc = extrude(cup_plan, 8, down: true)
+  sketch dish_plan on cup_disc.start { dish = circle(d: cup - 9, center: [0, -reach]) }
+  dish = cut(dish_plan, depth: 4)
+  // The hub reaches across the tower, from the pivot screw to the servo
+  sketch hub_plan on yz(-51) { hub = circle(d: 18) }
+  hub = extrude(hub_plan, 102)
+  sketch journal_plan on yz(-51) { journal = circle(d: 6.7) }
+  journal = extrude(journal_plan, 5, down: true)
+  journal_screw = hole(journal.end, at: [0, 0], d: 2.6, depth: 14)
+  servo_bore = hole(hub.end, at: [0, 0], d: 5.9, depth: 10)
+  frame print_bed = place(arm.end, at: [0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame journal_end = place(origin: [-56, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

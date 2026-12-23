@@ -1,0 +1,19 @@
+partdown 2
+part "Robot battery" {
+  material "PA12"
+  color "#676c74"
+  bought
+  designation "REV 12V Slim Battery (REV-31-1302)"
+  // rough: size and mass are estimates
+  mass 570 g
+  sketch plan on xy { pack = rect(136, 66, corner: 5) }
+  pack = extrude(plan, 26)
+  soft = fillet(edges(pack.top, pack.sides), 2.5)
+  sketch label_plan on pack.top { label = rect(80, 36, corner: 2) }
+  label = extrude(label_plan, 0.4)
+  sketch name_plan on label.end { name = text("12 V", height: 14, font: bold, at: [0, -7], align: center) }
+  name = extrude(name_plan, 0.3)
+  color label "#f26a1b"
+  color name "#ffffff"
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

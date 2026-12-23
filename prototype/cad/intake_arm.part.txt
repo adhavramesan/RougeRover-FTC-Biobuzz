@@ -1,0 +1,27 @@
+partdown 2
+part "Intake arm" {
+  material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  color "#5b5f66"
+  made by waterjet then drill
+  or made by cnc_router, material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  or made by print, material "PETG", warning "Bends more than carbon and must be split to fit the bed"
+  param thick: length = 4 in 3..5 "Thickness"
+  // Drawn in its place on the robot, turning about the rear shaft
+  sketch plan on yz(125) {
+    link = slot(from: [-102.5, 134.2], to: [-192, 95], width: 29)
+    lug = polygon([[-125, 134], [-150, 131], [-169, 131], [-184, 104], [-125, 118]], corner: 6)
+    outline = link + lug
+  }
+  arm = extrude(plan, thick)
+  shaft_holes = hole(arm.right, at: [[129, -102.5, 134.2], [129, -192, 95]], d: 9)
+  spacer_hole = hole(arm.right, at: [129, -159.5, 124.3], d: 3.2)
+  cover_holes = hole(arm.right, at: [[129, -120.82, 126.18], [129, -175.78, 102.1]], d: 3.2)
+  frame cover_screws = axis(cover_holes, at: arm.left)
+  stop_hole = hole(arm.right, at: [129, -134.55, 120.17], d: 3.2)
+  frame pivot = place(origin: [0, -102.5, 134.2], z: [1, 0, 0], x: [0, 1, 0])
+  frame hub = place(origin: [0, -102.5, 134.2], z: [0, 0, 1], x: [0, 1, 0])
+  frame roller = place(origin: [0, -192, 95], z: [1, 0, 0], x: [0, 1, 0])
+  frame spacer_end = place(origin: [125, -159.5, 124.3], z: [1, 0, 0], x: [0, 1, 0])
+  frame spacer_screw = place(origin: [129, -159.5, 124.3], z: [1, 0, 0], x: [0, 1, 0])
+  frame stop = place(origin: [125, -134.55, 120.17], z: [-1, 0, 0], x: [0, 1, 0])
+}

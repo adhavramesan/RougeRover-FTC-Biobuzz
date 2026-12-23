@@ -1,0 +1,18 @@
+partdown 2
+part "Camera mount" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  // Turns with the launcher and looks up at the goal's tags
+  sketch tab_plan on yz(-55) { tab = rect(30, 28, center: [22.5, 328], corner: 3) }
+  tab = extrude(tab_plan, 4, down: true)
+  param tilt: angle = 30 in 0..45 "Upward tilt"
+  sketch wing_plan on yz(-55) { wing = rect(4, 32, center: [15.7, 329], turn: -tilt) }
+  wing = extrude(wing_plan, 77, down: true)
+  screws = hole(tab.end, at: [[-59, 25, 322], [-59, 31, 334]], d: 3.2)
+  frame print_bed = place(tab.start, at: [0, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame camera_face = place(origin: [-97, 15.7 - 2 * cos(tilt), 329 + 2 * sin(tilt)], z: [0, cos(tilt), -sin(tilt)], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: tab.end)
+}

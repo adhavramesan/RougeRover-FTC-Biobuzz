@@ -1,0 +1,30 @@
+partdown 2
+part "Adjustable hood" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 100 in 98..103 "Width"
+  // The curved back guides each ball round the flywheel
+  sketch shell_plan on yz { shell = path([135.0, 0.0], arc([90.333, 100.325], center: [0, 0], way: ccw), line([88.325, 98.095]), arc([132.0000, 0.0000], center: [0, 0], way: cw)) }
+  shell = extrude(shell_plan, width, both: true)
+  // Cheeks stiffen the shell and hold the guide screws
+  sketch cheek_plan on yz(width / 2 - 4) { cheek = path([134.0, 0.0], arc([89.664, 99.581], center: [0, 0], way: ccw), line([78.288, 86.948]), arc([117.0000, 0.0000], center: [0, 0], way: cw)) }
+  cheek = extrude(cheek_plan, 4)
+  sketch left_cheek_plan on yz(-width / 2) { cheek = path([134.0, 0.0], arc([89.664, 99.581], center: [0, 0], way: ccw), line([78.288, 86.948]), arc([117.0000, 0.0000], center: [0, 0], way: cw)) }
+  left_cheek = extrude(left_cheek_plan, 4)
+  guide_holes = hole(cheek.end, at: [[50, 123.528, 10.807], [50, 90.688, 84.568]], d: 2.6)
+  // A servo pinion drives this gear to change the launch angle
+  sketch gear_plan on yz(42) {
+    wedge = polygon([[0, 0], [220.0, 0], [200.98, 89.482], [147.209, 163.492]])
+    teeth = (gear(184, module: 1.5) - circle(r: 133)) & wedge
+  }
+  rack = extrude(gear_plan, 8)
+  // Openings lighten the shell between the ball strips
+  sketch slot_a on xz(0) { slots = rect(9, 60, center: [-16, 50], corner: 4.4) + rect(9, 60, center: [16, 50], corner: 4.4) }
+  windows = cut(slot_a)
+  frame print_bed = place(shell.start, at: [0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame guides = axis(guide_holes, at: cheek.end)
+  frame left_guides = axis(guide_holes, at: left_cheek.start)
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Hood pinion" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on yz { teeth = gear(20, module: 1.5, turn: 9 deg) - circle(d: 5.9) }
+  pinion = extrude(plan, 8)
+  frame print_bed = place(pinion.start, at: [0, 0])
+  frame bore = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

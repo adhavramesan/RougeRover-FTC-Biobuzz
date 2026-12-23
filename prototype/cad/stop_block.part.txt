@@ -1,0 +1,14 @@
+partdown 2
+part "Turret stop block" {
+  material "PETG"
+  color "#f5a11c"
+  made by print(walls: 6, infill: 80)
+  or made by machine, material "6061-T6"
+  param tall: length = 14 in 10..14 "Height"
+  // Sits inside the ring bearing, where fingers are not meant to reach
+  sketch plan on xy { block = path([53.425, -9.132], line([68.014, -11.626]), arc([68.014, 11.626], through: [69, 0]), line([53.425, 9.132]), arc([53.425, -9.132], through: [54.2, 0])) }
+  block = extrude(plan, tall)
+  screws = hole(block.bottom, at: [[61.206, -6.001, 0], [61.206, 6.001, 0]], d: 2.6, depth: 12)
+  frame print_bed = place(block.bottom, at: [61, 0])
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

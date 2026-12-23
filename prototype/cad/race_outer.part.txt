@@ -1,0 +1,15 @@
+partdown 2
+part "Ring bearing, outer race" {
+  material "6061-T6"
+  color "#c9ced5"
+  bought
+  designation "200 mm aluminium ring bearing (lazy Susan), 140 mm hole"
+  // The inner race stands 0.8 mm prouder on top, so the gear and turntable clear this one
+  // rough: a common 200 mm size. Measure yours, then drill and tap M3
+  param high: length = 7.7 in 6..9 "Height"
+  sketch plan on xy(227) { race = circle(d: 200, center: [0, 66]) - circle(d: 171, center: [0, 66]) }
+  race = extrude(plan, high)
+  soft = chamfer(edges(race.top, race.sides), 0.6)
+  screws = hole(race.bottom, at: [[66.468, 132.468, 227], [-66.468, 132.468, 227], [-66.468, -0.468, 227], [66.468, -0.468, 227]], d: 2.6)
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

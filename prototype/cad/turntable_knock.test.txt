@@ -1,0 +1,117 @@
+{
+ "title": "Turntable knock",
+ "format": "2.118",
+ "target": 2,
+ "maxDeflection_mm": 2,
+ "body": "turntable",
+ "dependsOn": [
+  "launcher_right",
+  "launcher_left",
+  "race_inner",
+  "turret_foot_right",
+  "turret_heel_right"
+ ],
+ "partMaterial": "Carbon fiber plate",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 180319629,
+  "yieldWhenRun": 300,
+  "others": "d1lt7ldv2166136261:067zc,06eft,0qgt3,1andz,1trom,1x84k,2jyfw,37xz1,3ehae d9jj8 tntfp 0.146 220000 0 0 66 231.7,40nrm,4h9r5,5gjkq,5rez3 0r5lx 66u1u 0.0264 21600 62.5 0 4 254.5,65diq,69nc6,7w25x,af1qf,b3mbr,bd1yz,czyni,d9lof,e5pb5,e9to7,en7rl j94w5 na17q 0.304 255000 53.5 0 29 348,f8usm,fog23,ggw7t,glh4w,gt94r,h1tgr,hasdm,hdsvt,idcta,iftnl,iutab,izt90,l6pb5,mc6it,mfs9b,nuica,ol1jm,p6dbk,rfbev,rrmd8,ry1jk,skqol,skv43,stak5,t3b50,twnlp o909b q7p2q 0.00677 7200 62.5 0 108 254.5,uck11,umr4i,uw1bc,v4w4a,wiyr7,wkb8u,xjzb2,z4rq9,ztp37",
+  "touchedWhenRun": [0,0,0,0,0,0,0.48,0.48,0.48,0.48,0.49,0.48]
+ },
+ "partBox": [
+  [-106,-40,244],
+  [106,172,247]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Ring 1",
+   "faces": [
+    "race_holes hole [0,0,-1] from [75.4,64.4,244] to [78.6,67.6,247] 0t7z-98ux-294-zr1m-39gt-@rxj4"
+   ]
+  },
+  {
+   "name": "Ring 2",
+   "faces": [
+    "race_holes hole [0,0,-1] from [36.9,131.08,244] to [40.1,134.28,247] 0t7z-kach-294-55lb-9chf-@o26v"
+   ]
+  },
+  {
+   "name": "Ring 3",
+   "faces": [
+    "race_holes hole [0,0,-1] from [-40.1,131.08,244] to [-36.9,134.28,247] 0t7z-nkr7-294-zr1m-uzx4-@nmam"
+   ]
+  },
+  {
+   "name": "Ring 4",
+   "faces": [
+    "race_holes hole [0,0,-1] from [-78.6,64.4,244] to [-75.4,67.6,247] 0t7z-96x6-294-55lb-uj6u-@zg2d"
+   ]
+  },
+  {
+   "name": "Ring 5",
+   "faces": [
+    "race_holes hole [0,0,-1] from [-40.1,-2.28,244] to [-36.9,0.92,247] 0t7z-qfq7-294-39gt-uzx4-@yywk"
+   ]
+  },
+  {
+   "name": "Ring 6",
+   "faces": [
+    "race_holes hole [0,0,-1] from [36.9,-2.28,244] to [40.1,0.92,247] 0t7z-vbsd-294-uj6u-9chf-@p3rv"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Front right",
+   "faces": [
+    "bracket_holes hole [0,0,-1] from [62.4,-13.6,244] to [65.6,-10.4,247] 0t7z-vbsd-294-r22e-ecgf-@onuz"
+   ],
+   "newtons": [33,0,-33.9],
+   "torque_Nmm": [0,1083,0]
+  },
+  {
+   "name": "Middle right",
+   "faces": [
+    "bracket_holes hole [0,0,-1] from [62.4,18.4,244] to [65.6,21.6,247] 0t7z-h147-294-9lrv-ecgf-@1cv8"
+   ],
+   "newtons": [33,0,-33.9],
+   "torque_Nmm": [0,1083,0]
+  },
+  {
+   "name": "Heel right",
+   "faces": [
+    "bracket_holes hole [0,0,-1] from [62.4,106.4,244] to [65.6,109.6,247] 0t7z-kach-294-r22e-9lrv-@wf7d"
+   ],
+   "newtons": [33,0,-33.9],
+   "torque_Nmm": [0,1083,0]
+  },
+  {
+   "name": "Front left",
+   "faces": [
+    "bracket_holes hole [0,0,-1] from [-65.6,-13.6,244] to [-62.4,-10.4,247] 0t7z-kip0-294-dhzr-fzk0-@sv4y"
+   ],
+   "newtons": [33,0,33.9],
+   "torque_Nmm": [0,1083,0]
+  },
+  {
+   "name": "Middle left",
+   "faces": [
+    "bracket_holes hole [0,0,-1] from [-65.6,18.4,244] to [-62.4,21.6,247] 0t7z-96x6-294-ajwk-fzk0-@6edj"
+   ],
+   "newtons": [33,0,33.9],
+   "torque_Nmm": [0,1083,0]
+  },
+  {
+   "name": "Heel left",
+   "faces": [
+    "bracket_holes hole [0,0,-1] from [-65.6,106.4,244] to [-62.4,109.6,247] 0t7z-qo1k-294-dhzr-ajwk-@povk"
+   ],
+   "newtons": [33,0,33.9],
+   "torque_Nmm": [0,1083,0]
+  }
+ ]
+}

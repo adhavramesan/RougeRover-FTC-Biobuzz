@@ -1,0 +1,32 @@
+partdown 2
+part "Launcher plate" {
+  material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  color "#5b5f66"
+  made by waterjet then drill
+  or made by cnc_router, material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  or made by print, material "PETG", warning "Bends more than carbon and must be split to fit the bed"
+  param thick: length = 3 in 2..5 "Thickness"
+  sketch plan on yz(52) { outline = polygon([[-54, 247], [134, 247], [134, 393], [118, 411], [64, 449], [30, 449], [16, 413], [-42, 363], [-76, 337], [-76, 283]], corner: 6) }
+  plate = extrude(plan, thick)
+  sketch window_plan on yz(52) { windows = polygon([[36, 254], [64, 254], [56, 269], [42, 271]], corner: 3) }
+  windows = cut(window_plan)
+  // The hood's four guide screws run in these arcs around the flywheel
+  sketch arc_plan on yz(52) {
+    low_arc = stroke([108.1996, 279.7957], arc([105.4545, 342.6678], center: [-13, 306], way: ccw), width: 6.4)
+    high_arc = stroke([98.6395, 359.9687], arc([57.7685, 407.8225], center: [-13, 306], way: ccw), width: 6.4)
+    arcs = low_arc + high_arc
+  }
+  hood_arcs = cut(arc_plan)
+  shaft_hole = hole(plate.right, at: [55, -13, 306], d: 9)
+  pinion_hole = hole(plate.right, at: [55, 119.5019, 382.5], d: 7)
+  camera_holes = hole(plate.right, at: [[55, 25, 322], [55, 31, 334]], d: 3.2)
+  spacer_holes = hole(plate.right, at: [[55, -22.38, 359.18], [55, -66.18, 296.62], [55, 46.38, 439.38], [55, 120, 252.5], [55, 120, 259.5]], d: 3.2)
+  bracket_holes = hole(plate.right, at: [[55, -12, 256], [55, 20, 256], [55, 108, 256]], d: 3.2)
+  // rough: hood servo ears, 48.5 x 10 mm apart
+  servo_holes = hole(plate.right, at: [[55, 114.5, 348.25], [55, 114.5, 396.75], [55, 124.5, 348.25], [55, 124.5, 396.75]], d: 3.2)
+  cover_holes = hole(plate.right, at: [[55, -30.8, 276.4], [55, 4.8, 335.6], [55, 79.1, 304.6]], d: 3.2)
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame servo_seats = axis(servo_holes, at: plate.left)
+  frame cover_seats = axis(cover_holes, at: plate.left)
+  frame spacer_screws = axis(spacer_holes, at: plate.right)
+}

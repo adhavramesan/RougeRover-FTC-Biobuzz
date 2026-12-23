@@ -1,0 +1,15 @@
+partdown 2
+part "Robot sign" {
+  material "PETG"
+  color "#cf2430"
+  made by print
+  or made by laser, material "Acrylic" (density: 0.00118 g/mm3)
+  // rough: 00000 is a placeholder. Put your own team number here
+  param thick: length = 3 in 2..5 "Thickness"
+  sketch plan on yz(144) { panel = polygon([[-4, 92], [196, 92], [196, 170], [-4, 170]], corner: 5) }
+  panel = extrude(plan, thick)
+  screws = hole(panel.right, at: [[147, 4, 98], [147, 188, 98]], d: 3.2)
+  frame print_bed = place(panel.start, at: [0, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seats = axis(screws, at: panel.right)
+}

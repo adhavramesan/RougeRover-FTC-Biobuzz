@@ -1,0 +1,13 @@
+partdown 2
+part "Sign digit" {
+  material "PETG"
+  color "#f4f5f7"
+  made by print
+  or made by cut, material "Vinyl sheet" (density: 0.0013 g/mm3)
+  // rough: 0 is a placeholder. Put your own team number here
+  // White digits, 57 mm tall, as the sign rules ask
+  sketch plan on xy { digit = slot(from: [0, -14], to: [0, 14], width: 29) - slot(from: [0, -14], to: [0, 14], width: 14) }
+  digit = extrude(plan, 0.8)
+  frame print_bed = place(digit.start, at: [0, 0])
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

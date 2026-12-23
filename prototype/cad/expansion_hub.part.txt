@@ -1,0 +1,25 @@
+partdown 2
+part "Expansion Hub" {
+  material "PA12"
+  color "#676c74"
+  bought
+  designation "REV Expansion Hub (REV-31-1153)"
+  // rough: size and port positions are simplified
+  mass 210 g
+  sketch plan on xy { box = rect(143, 103, corner: 5) }
+  box = extrude(plan, 26)
+  soft = fillet(edges(box.top, box.sides), 2)
+  sketch panel_plan on box.top { panel = rect(108, 66, corner: 3) }
+  panel = extrude(panel_plan, 1)
+  sketch name_plan on panel.end { name = text("EXPANSION HUB", height: 8, font: bold, at: [0, -4.5], align: center) }
+  name = extrude(name_plan, 0.4)
+  sketch port_plan on box.top { ports = repeat(rect(10, 6), at: row(from: [-54, 42], to: [54, 42], count: 8)) + repeat(rect(10, 6), at: row(from: [-54, -42], to: [54, -42], count: 8)) }
+  ports = cut(port_plan, depth: 4)
+  sketch stand_plan on box.bottom { stands = repeat(circle(d: 7), at: grid(center: [0, 0], count: [2, 2], step: [118, 82])) }
+  stands = extrude(stand_plan, 4)
+  // rough: M3 threads in the four corners
+  mount_holes = hole(stands.end, at: grid(center: [0, 0], count: [2, 2], step: [118, 82]), d: 2.6, depth: 9)
+  color panel.end "#f26a1b"
+  color name "#ffffff"
+  frame back = place(origin: [0, 0, -4], z: [0, 0, 1], x: [1, 0, 0])
+}

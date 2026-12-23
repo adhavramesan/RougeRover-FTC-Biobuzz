@@ -1,0 +1,16 @@
+partdown 2
+part "Button head screw" {
+  material "304 stainless"
+  color "#d3d7dc"
+  bought
+  designation "ISO 7380 M3 x {length}"
+  param length: length = 8 in 5..30 "Length"
+  sketch head_plan on xy { head = circle(d: 5.7) }
+  head = extrude(head_plan, 1.7)
+  soft = fillet(edges(head.end, head.sides), 0.9)
+  sketch key_plan on head.end { key = ngon(6, across: 2) }
+  key = cut(key_plan, depth: 1)
+  sketch shank_plan on xy { shank = circle(d: 2.95) }
+  shank = extrude(shank_plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

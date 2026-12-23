@@ -1,0 +1,19 @@
+partdown 2
+part "Turret foot" {
+  material "6061-T6"
+  color "#aab0b9"
+  made by saw then drill
+  or made by machine
+  or made by print(walls: 6, infill: 60), material "PETG", warning "Far weaker. The test covers aluminium only."
+  designation "20 x 20 x 4 mm aluminium angle, {length} long, legs trimmed to 15"
+  param length: length = 48 in 14..60 "Length"
+  param pitch: length = 32 in 0..40 "Between holes"
+  // Thick angle that holds the launcher plate up if the turret is knocked
+  sketch view on xz { angle = polygon([[0, 0], [15, 0], [15, 4], [4, 4], [4, 15], [0, 15]]) }
+  angle = extrude(view, length, both: true)
+  screw_a = hole(angle.top.near([9, 0, 4]), at: [[9, -pitch / 2, 4], [9, pitch / 2, 4]], d: 3.2)
+  screw_b = hole(angle.right.near([4, 0, 9]), at: [[4, -pitch / 2, 9], [4, pitch / 2, 9]], d: 3.2)
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_top = axis(screw_a, at: angle.top.near([9, 0, 4]))
+  frame screw_side = axis(screw_b, at: angle.right.near([4, 0, 9]))
+}

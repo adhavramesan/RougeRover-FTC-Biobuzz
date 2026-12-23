@@ -1,0 +1,17 @@
+partdown 2
+part "Feed guide" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param bore: length = 98 in 94..99 "Inside width"
+  // One half of the tube that keeps a kicked ball under the turret's hole
+  sketch plan on xy(110.4) {
+    ring = circle(d: 104, center: [0, 66]) - circle(d: bore, center: [0, 66])
+    outline = ring & rect(43, 60, center: [30.5, 66+30]) + rect(5, 12, center: [49.5, 66])
+  }
+  wall = extrude(plan, 111.6)
+  screws = hole(wall.right, at: [[52, 66, 135], [52, 66, 205]], d: 2.6, depth: 4.6)
+  frame print_bed = place(wall.bottom, at: [0, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Hex bearing" {
+  material "PA12"
+  color "#7a7f87"
+  bought
+  designation "5 mm hex through-bore bearing"
+  // rough: outer size chosen to suit 9 mm holes
+  sketch body_plan on xy { ring = circle(d: 8.9) - circle(d: 6) }
+  body = extrude(body_plan, 3, down: true)
+  sketch flange_plan on xy { ring = circle(d: 13) - circle(d: 6) }
+  flange = extrude(flange_plan, 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

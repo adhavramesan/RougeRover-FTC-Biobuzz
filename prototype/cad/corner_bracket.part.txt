@@ -1,0 +1,14 @@
+partdown 2
+part "Corner bracket" {
+  material "6061-T6"
+  color "#aab0b9"
+  bought
+  designation "REV 15 mm inside corner bracket"
+  sketch view on xz { angle = polygon([[0, 0], [16, 0], [16, 2], [2, 2], [2, 16], [0, 16]]) }
+  angle = extrude(view, 14, both: true)
+  screw_a = hole(angle.top.near([9, 0, 2]), at: [9, 0], d: 3.2)
+  screw_b = hole(angle.right.near([2, 0, 9]), at: [2, 0, 9], d: 3.2)
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_top = place(origin: [9, 0, 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_side = place(origin: [2, 0, 9], z: [1, 0, 0], x: [0, 1, 0])
+}

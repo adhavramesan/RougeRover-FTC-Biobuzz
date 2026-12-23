@@ -1,0 +1,14 @@
+partdown 2
+part "Standoff" {
+  material "6061-T6"
+  color "#c2c7ce"
+  bought
+  designation "M3 standoff, 8 mm round, {length} long"
+  param length: length = 104 in 10..300 "Length"
+  sketch plan on yz { post = circle(d: 8) }
+  post = extrude(plan, length, both: true)
+  let tap = min(14, length)
+  end_a = hole(post.end, at: [0, 0], d: 3, depth: tap - 0.5)
+  end_b = hole(post.start, at: [0, 0], d: 3, depth: tap)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

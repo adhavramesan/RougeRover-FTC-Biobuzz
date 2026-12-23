@@ -1,0 +1,31 @@
+partdown 2
+part "Turret deck" {
+  material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  color "#5b5f66"
+  made by waterjet then drill
+  or made by cnc_router, material "Carbon fiber plate" (density: 0.0016 g/mm3, modulus: 50000 MPa, yield: 300 MPa)
+  or made by print, material "PETG", warning "Bends more than carbon and must be split to fit the bed"
+  param thick: length = 3 in 3..5 "Thickness"
+  // The fixed deck holds the turret's bearing, drive, gear cover and end stops
+  sketch plan on xy(224) {
+    disc = circle(d: 227, center: [0, 66])
+    outline = disc + rect(150, 260, center: [0, 84], corner: 6) + rect(82, 70, center: [-94, 179], corner: 8)
+  }
+  deck = extrude(plan, thick)
+  // Balls rise through the middle. The front slot clears the last flap wheels
+  sketch hole_plan on xy(224) { opening = circle(d: 106, center: [0, 66]) + rect(66, 110, center: [0, -10]) + rect(64, 60, center: [0, 168], corner: 6) }
+  opening = cut(hole_plan)
+  race_holes = hole(deck.bottom, at: [[66.468, 132.468, 224], [-66.468, 132.468, 224], [-66.468, -0.468, 224], [66.468, -0.468, 224]], d: 3.2)
+  bracket_holes = hole(deck.bottom, at: [[64, -34, 224], [64, 206, 224], [-64, -34, 224], [-64, 206, 224]], d: 3.2)
+  stop_holes = hole(deck.bottom, at: [[43.639, 109.335, 224], [34.39, 116.986, 224], [-34.39, 116.986, 224], [-43.639, 109.335, 224]], d: 3.2)
+  shroud_holes = hole(deck.bottom, at: [[-106.816, 56.937, 224], [-48.918, -29.388, 224], [48.417, -29.643, 224], [45.559, 163.037, 224], [106.435, 78.786, 224], [72.905, -12.592, 224]], d: 3.2)
+  cover_holes = hole(deck.top, at: [[-80, 201, 227], [-96, 201, 227]], d: 3.2)
+  pinion_hole = hole(deck.top, at: [-72, 169.402, 227], d: 9)
+  // rough: turret motor screws. Check them on the real motor
+  motor_holes = hole(deck.top, at: [[-64, 153.4, 227], [-64, 185.4, 227], [-122, 153.4, 227], [-122, 185.4, 227]], d: 3.2)
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame race_screws = axis(race_holes, at: deck.bottom)
+  frame stop_screws = axis(stop_holes, at: deck.bottom)
+  frame motor_screws = axis(motor_holes, at: deck.top)
+  frame shroud_screws = axis(shroud_holes, at: deck.bottom)
+}

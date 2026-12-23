@@ -1,0 +1,16 @@
+partdown 2
+part "Lane roof" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 103.6 in 98..104 "Width"
+  // Meant to keep hands out of the flap wheels in front of the turret
+  sketch plan on yz { roof = stroke([[-40, 219.5], [-46, 217], [-78, 194], [-86, 179]], width: 2.6)
+    outline = roof + circle(d: 9, center: [-46, 217]) + circle(d: 9, center: [-78, 194]) }
+  roof = extrude(plan, width, both: true)
+  screws = hole(roof.end, at: [[51.8, -46, 217], [51.8, -78, 194]], d: 2.6, depth: 14)
+  other_screws = hole(roof.start, at: [[-51.8, -46, 217], [-51.8, -78, 194]], d: 2.6, depth: 14)
+  frame print_bed = place(roof.start, at: [0, 0])
+  frame body = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

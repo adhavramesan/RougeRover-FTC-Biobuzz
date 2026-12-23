@@ -1,0 +1,15 @@
+partdown 2
+part "Power switch" {
+  material "PA12"
+  color "#676c74"
+  bought
+  designation "REV switch, cable and bracket (REV-31-1387)"
+  // rough: simplified shape
+  mass 45 g
+  sketch plan on xy { box = rect(44, 26, corner: 2) }
+  box = extrude(plan, 24)
+  sketch rocker_plan on box.back { rocker = rect(22, 13, center: [0, 13], corner: 1.5) }
+  rocker = extrude(rocker_plan, 2.5)
+  color rocker "#d8232f"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,2235 @@
+{
+ "title": "Build it",
+ "about": "Make the parts and put them together",
+ "show": "build",
+ "format": "2.118",
+ "before": [
+  {
+   "title": "Check every screw pattern first",
+   "note": "The patterns for the gearboxes, Core Hex, flywheel motor, servos and both hubs are guesses. Hold each real part against a paper template, and have the holes moved before you order any plates."
+  },
+  {
+   "title": "Measure your ring bearing",
+   "note": "It should be 200 mm across with a 140 mm hole, and its inner ring about 0.8 mm higher on top. If yours differs, have the deck, turntable and gear changed first."
+  },
+  {
+   "title": "Test the ball lift on its own",
+   "note": "Print the ramp, two feed guides and kicker. Try them with real POLLEN and NECTAR before you make the rest."
+  },
+  {
+   "title": "Count your motors and hubs",
+   "note": "You need five geared HD Hex motors, one bare HD Hex, one Core Hex, two servos and both hubs. The Starter Kit V3.1 has three geared HD Hex and the Core Hex, so buy two geared and one bare."
+  },
+  {
+   "title": "Check the flywheel motor shaft",
+   "note": "A bare HD Hex comes with a small gear pressed on. Pull it off with a gear puller, then buy a 3 mm pitch pulley that fits the bare shaft."
+  },
+  {
+   "title": "Cut the shafts and bars",
+   "note": "Lengths are in the Buy list. File off sharp edges, then tap both ends of the six long crossbars M3, 12 mm deep."
+  },
+  {
+   "title": "Drill the rails and front bar",
+   "note": "Use a side plate as the drilling guide for both inner rails. Then drill four 3.2 mm holes down through one crossbar, 26 mm and 62 mm each side of its middle, for the funnel."
+  },
+  {
+   "title": "Drill and tap the ring bearing",
+   "note": "Use the deck to mark four holes in the outer ring, and the turntable to mark six in the inner ring. Drill 2.5 mm and tap M3. Keep chips out of the balls."
+  }
+ ],
+ "buy": [
+  {
+   "name": "Carbon fiber plate, cut by a service",
+   "note": "{side_right.thick as length} thick. Send them the cutting files"
+  },
+  {
+   "name": "PETG filament",
+   "note": "1 kg spool, plus a spare for reprints",
+   "count": 2
+  },
+  {
+   "name": "Polycarbonate sheet",
+   "note": "1 mm thick, for the springy strips",
+   "count": 1
+  },
+  {
+   "name": "5 mm hex shaft collars",
+   "note": "To hold wheels and shafts in place",
+   "count": 24
+  },
+  {
+   "name": "Dual-lock tape and cable ties"
+  },
+  {
+   "name": "Epoxy"
+  },
+  {
+   "name": "M3 nylon lock nuts and slot nuts",
+   "note": "About 50 lock nuts, for brackets, angles, servos, signs and plate noses. About 30 slot nuts, for the bars"
+  },
+  {
+   "name": "M3 x 20 screws",
+   "note": "To hold the funnel to the front bar",
+   "count": 4
+  },
+  {
+   "name": "Aluminium angle, 20 x 20 x 4 mm",
+   "note": "Two pieces, {turret_foot_right.length as length} each"
+  },
+  {
+   "name": "Aluminium angle, 15 x 15 x 3 mm",
+   "note": "Two pieces, {turret_heel_right.length as length} each"
+  },
+  {
+   "name": "Motor power and encoder extension cables",
+   "note": "One of each for all seven motors. The flywheel's must reach round the turret loop"
+  },
+  {
+   "name": "Servo extension cables",
+   "note": "Two, at least 600 mm long",
+   "count": 2
+  },
+  {
+   "name": "Power and RS485 cables between hubs"
+  },
+  {
+   "name": "USB cable or extension for the camera",
+   "note": "About 1 m"
+  },
+  {
+   "name": "Medium threadlocker",
+   "note": "For the flywheel collars. Keep it off plastic"
+  }
+ ],
+ "tools": [
+  "2 mm hex key, and a short one",
+  "5.5 mm nut driver",
+  "M3 tap and 2.5 mm drill",
+  "Drill with a 3.2 mm bit",
+  "Hacksaw and file",
+  "Small gear puller",
+  "Tin snips",
+  "Safety glasses"
+ ],
+ "making": [
+  {
+   "parts": [
+    "deck_plate.part",
+    "rotor_plate.part",
+    "tower_plate.part",
+    "side_plate.part",
+    "launcher_plate.part",
+    "belly_plate.part",
+    "intake_arm.part"
+   ],
+   "steps": [
+    {
+     "title": "Have the carbon plates cut",
+     "note": "Use a waterjet or routing service. Don't cut or sand carbon in class, since its dust harms lungs and conducts electricity.",
+     "by": "cut",
+     "with": "water"
+    },
+    {
+     "title": "Finish the holes",
+     "note": "Ask the service to do this too.",
+     "by": "drill",
+     "with": "machine"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "back_strips.part",
+    "hood_strips.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the strips from polycarbonate",
+     "note": "Use tin snips, then smooth the edges. Don't laser cut polycarbonate.",
+     "by": "cut",
+     "with": "scissors"
+    },
+    {
+     "title": "Bend them to the curve",
+     "note": "Bend slowly by hand around something round, and check against the clamp or hood.",
+     "by": "bend",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "turret_foot.part",
+    "turret_heel.part"
+   ],
+   "steps": [
+    {
+     "title": "Saw the aluminium angles",
+     "note": "Trim both legs of the 20 mm angle to 15 mm. Clamp the work and file every edge.",
+     "by": "saw",
+     "with": "hand"
+    },
+    {
+     "title": "Drill the angles",
+     "note": "Clamp each one. Use the plates to mark the holes.",
+     "by": "drill",
+     "with": "machine"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "fly_belt",
+  "belt_high",
+  "belt_low",
+  "intake_belt",
+  "belt_front_right",
+  "belt_front_left",
+  "back_strips",
+  "hood_strips",
+  "rollers_front_right",
+  "rollers_back_right",
+  "rollers_front_left",
+  "rollers_back_left",
+  "battery_latch"
+ ],
+ "steps": [
+  {
+   "title": "Press bearings into the tower plates",
+   "note": "Push them in from the outside, until the flange is flat on the plate.",
+   "moves": [
+    {
+     "on": "tower_left",
+     "up": "-x"
+    },
+    {
+     "add": "bearing_11",
+     "on": "tower_left",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "on": "tower_right",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "bearing_5",
+      "bearing_6"
+     ],
+     "on": "tower_right",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the two feed guides",
+   "note": "Do these first, because the hubs will cover their screws. Two M3 x 7 screws each.",
+   "moves": [
+    {
+     "on": "tower_right",
+     "up": "-x"
+    },
+    {
+     "add": "feed_guide_right",
+     "on": "tower_right",
+     "from": "-x"
+    },
+    {
+     "on": "tower_right",
+     "up": "+x"
+    },
+    {
+     "add": "guide_bolts_right",
+     "on": "tower_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "on": "tower_left",
+     "up": "+x"
+    },
+    {
+     "add": "feed_guide_left",
+     "on": "tower_left",
+     "from": "+x"
+    },
+    {
+     "on": "tower_left",
+     "up": "-x"
+    },
+    {
+     "add": "guide_bolts_left",
+     "on": "tower_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Mount the Control Hub and lift motor",
+   "note": "Their screws go in from inside the tower, so do this before you close it.",
+   "moves": [
+    {
+     "on": "tower_left",
+     "up": "-x"
+    },
+    {
+     "add": [
+      "lift_motor",
+      "control_hub"
+     ],
+     "on": "tower_left",
+     "from": "-x"
+    },
+    {
+     "on": "tower_left",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "lift_motor_bolts",
+      "hub_bolts"
+     ],
+     "on": "tower_left",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Hang the kicker in the left plate",
+   "note": "One M3 x 10 screw from outside holds it, loose enough to turn.",
+   "moves": [
+    {
+     "add": "kicker",
+     "on": "tower_left",
+     "from": "+x"
+    },
+    {
+     "add": "kicker_screw",
+     "on": "kicker",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide the ramp up under the kicker",
+   "note": "The kicker's cup fits the opening. Add the lane roof and long spacer, then six M3 x 8 screws from outside.",
+   "moves": [
+    {
+     "add": "steep_ramp",
+     "on": "tower_left",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "lane_roof",
+      "tower_spacer"
+     ],
+     "on": "tower_left",
+     "from": "+x"
+    },
+    {
+     "on": "tower_left",
+     "up": "-x"
+    },
+    {
+     "add": [
+      "ramp_bolts_left",
+      "roof_bolts_left",
+      "tower_spacer_bolt_left"
+     ],
+     "on": "tower_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide wheels onto the lift shafts",
+   "note": "Two flap wheels go on the middle shaft and one on the top shaft. Hold each with shaft collars.",
+   "moves": [
+    {
+     "add": [
+      "flap_mid_1",
+      "flap_mid_2"
+     ],
+     "on": "shaft_mid",
+     "from": "+x"
+    },
+    {
+     "add": "flap_high_1",
+     "on": "shaft_high",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Drop the lift shafts in",
+   "note": "The middle shaft slides about 18 mm into the lift motor. The top one rests in its bearing.",
+   "moves": [
+    {
+     "on": "tower_left",
+     "up": "+x"
+    },
+    {
+     "add": "shaft_high",
+     "on": "tower_left",
+     "from": "+x"
+    },
+    {
+     "add": "shaft_mid",
+     "on": "lift_motor",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Load the lift belt cover",
+   "note": "Lay the pulleys and both belts in the cover. A dab of tape keeps them there for now.",
+   "moves": [
+    {
+     "add": [
+      "pulley_low",
+      "pulley_mid_a",
+      "belt_low",
+      "pulley_mid_b",
+      "pulley_high",
+      "belt_high"
+     ],
+     "on": "lift_cover",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the lift cover and Expansion Hub",
+   "note": "Every screw goes in from inside the plate.",
+   "moves": [
+    {
+     "on": "tower_right",
+     "up": "-x"
+    },
+    {
+     "add": [
+      "lift_cover",
+      "expansion_hub"
+     ],
+     "on": "tower_right",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "lift_cover_bolt_a",
+      "lift_cover_bolt_b",
+      "lift_cover_bolt_c",
+      "second_hub_bolts"
+     ],
+     "on": "tower_right",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the kicker servo",
+   "note": "First set the servo to the kicker's down position. Four M3 x 16 screws need lock nuts outside.",
+   "moves": [
+    {
+     "add": "kick_servo_block",
+     "on": "tower_right",
+     "from": "+x"
+    },
+    {
+     "add": "kick_servo",
+     "on": "kick_servo_block",
+     "from": "+x"
+    },
+    {
+     "add": "kick_servo_bolts",
+     "on": "tower_right",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Close the tower",
+   "note": "Hold the kicker down. Guide both shafts through their bearings and pulleys, and the servo into the kicker. It should be a tight push fit.",
+   "moves": [
+    {
+     "on": "tower_left",
+     "up": "+x"
+    },
+    {
+     "add": "tower_right",
+     "on": "steep_ramp",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Screw the right plate on",
+   "note": "Six M3 x 8 screws. Take the tape out of the belt cover, then turn the shafts and kicker by hand to check they move freely.",
+   "moves": [
+    {
+     "add": [
+      "ramp_bolts_right",
+      "roof_bolts_right",
+      "tower_spacer_bolt_right"
+     ],
+     "on": "tower_right",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide two crossbars through the tower",
+   "note": "Center them, with equal lengths on each side.",
+   "moves": [
+    {
+     "on": "tower_left",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "crossbar_5",
+      "crossbar_6"
+     ],
+     "on": "tower_right",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Lock the tower with six brackets",
+   "note": "Four hold the crossbars, with slot nuts in the bars. The two low ones wait for the frame. Side screws need lock nuts inside.",
+   "moves": [
+    {
+     "add": [
+      "bracket_1",
+      "bracket_2",
+      "bracket_3"
+     ],
+     "on": "tower_right",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "bracket_1_side",
+      "bracket_2_side",
+      "bracket_3_side"
+     ],
+     "on": "tower_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "bracket_2_top",
+     "on": "bracket_2",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bracket_3_top",
+     "on": "bracket_3",
+     "from": "+y",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      20
+     ]
+    },
+    {
+     "add": [
+      "bracket_6",
+      "bracket_7",
+      "bracket_8"
+     ],
+     "on": "tower_left",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "bracket_6_side",
+      "bracket_7_side",
+      "bracket_8_side"
+     ],
+     "on": "tower_left",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "bracket_7_top",
+     "on": "bracket_7",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bracket_8_top",
+     "on": "bracket_8",
+     "from": "+y",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Build the intake roller",
+   "note": "Space nine wheels evenly on the long shaft.",
+   "moves": [
+    {
+     "add": [
+      "intake_wheel_1",
+      "intake_wheel_2",
+      "intake_wheel_3",
+      "intake_wheel_4",
+      "intake_wheel_5",
+      "intake_wheel_6",
+      "intake_wheel_7",
+      "intake_wheel_8",
+      "intake_wheel_9"
+     ],
+     "on": "intake_shaft",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the front lift shaft",
+   "note": "Slide on the four flap wheels, then push the shaft through the loose pulley and the cover.",
+   "moves": [
+    {
+     "add": [
+      "flap_low_1",
+      "flap_low_2",
+      "flap_low_3",
+      "flap_low_4"
+     ],
+     "on": "shaft_low",
+     "from": "+x"
+    },
+    {
+     "add": "shaft_low",
+     "on": "lift_cover",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Cover the intake belt",
+   "note": "Lay both pulleys and the belt in the cover, tape them, then screw the cover to the right arm from inside.",
+   "moves": [
+    {
+     "add": "intake_belt",
+     "on": "intake_belt_cover",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "pulley_arm",
+      "intake_pulley"
+     ],
+     "on": "intake_belt",
+     "from": "-x"
+    },
+    {
+     "add": "intake_belt_cover",
+     "on": "arm_right",
+     "from": "+x"
+    },
+    {
+     "add": "arm_cover_bolts",
+     "on": "arm_right",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Prepare the two intake arms",
+   "note": "Press in the bearings, flanges inward. Each stop post is a short standoff, held by a screw from inside.",
+   "moves": [
+    {
+     "add": [
+      "arm_bearing_pivot_right",
+      "arm_bearing_roller_right"
+     ],
+     "on": "arm_right",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "stop_post_right",
+     "on": "arm_right",
+     "from": "+x"
+    },
+    {
+     "add": "stop_right",
+     "on": "arm_right",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "arm_bearing_pivot_left",
+      "arm_bearing_roller_left"
+     ],
+     "on": "arm_left",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "stop_post_left",
+     "on": "arm_left",
+     "from": "-x"
+    },
+    {
+     "add": "stop_left",
+     "on": "arm_left",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Join the arms, shaft and roller",
+   "note": "Guide both shafts through the pulleys and take out the tape. Tighten the long spacer last, then check that the roller spins freely.",
+   "moves": [
+    {
+     "add": "arm_right",
+     "on": "shaft_low",
+     "from": "+x"
+    },
+    {
+     "add": "intake_spacer",
+     "on": "arm_right",
+     "from": "-x"
+    },
+    {
+     "add": "intake_shaft",
+     "on": "arm_right",
+     "from": "-x"
+    },
+    {
+     "add": "arm_left",
+     "on": "shaft_low",
+     "from": "-x"
+    },
+    {
+     "add": "arm_screw_right",
+     "on": "arm_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "arm_screw_left",
+     "on": "arm_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Build the right side",
+   "note": "The rail's open side faces out, and the motors go on the inside. The nose screws need lock nuts.",
+   "moves": [
+    {
+     "add": "rail_right_in",
+     "on": "side_right",
+     "from": "+x"
+    },
+    {
+     "add": "nose_bolts_right",
+     "on": "side_right",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "motor_front_right",
+      "motor_back_right"
+     ],
+     "on": "side_right",
+     "from": "-x"
+    },
+    {
+     "add": "motor_bolts_right",
+     "on": "rail_right_in",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "bearing_2",
+      "bearing_4"
+     ],
+     "on": "side_right",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Build the left side the same way",
+   "note": "It is a mirror image of the right side.",
+   "moves": [
+    {
+     "add": "rail_left_in",
+     "on": "side_left",
+     "from": "-x"
+    },
+    {
+     "add": "nose_bolts_left",
+     "on": "side_left",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "motor_front_left",
+      "motor_back_left"
+     ],
+     "on": "side_left",
+     "from": "+x"
+    },
+    {
+     "add": "motor_bolts_left",
+     "on": "rail_left_in",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "bearing_8",
+      "bearing_10"
+     ],
+     "on": "side_left",
+     "from": "-x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Bolt four crossbars to the right side",
+   "note": "Four M3 x 12 screws go through rail and plate, into the tapped ends.",
+   "moves": [
+    {
+     "add": [
+      "crossbar_1",
+      "crossbar_2",
+      "crossbar_3",
+      "crossbar_4"
+     ],
+     "on": "side_right",
+     "from": "-x"
+    },
+    {
+     "add": "rail_bolts_right",
+     "on": "rail_right_in",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Add the belly plate and funnel",
+   "note": "The belly plate screws into slot nuts. M3 x 20 screws come up through the front bar into the funnel's feet.",
+   "moves": [
+    {
+     "add": "belly",
+     "on": "crossbar_2",
+     "from": "+z"
+    },
+    {
+     "add": "belly_bolts",
+     "on": "belly",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "funnel_right",
+      "funnel_left"
+     ],
+     "on": "crossbar_1",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the battery tray and latch",
+   "note": "Six M3 x 8 screws go into slot nuts. Leave the latch screw loose enough for the latch to drop by itself.",
+   "moves": [
+    {
+     "add": "battery_tray",
+     "on": "belly",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "tray_bolt_1",
+      "tray_bolt_2",
+      "tray_bolt_3",
+      "tray_bolt_4",
+      "tray_bolt_5",
+      "tray_bolt_6"
+     ],
+     "on": "battery_tray",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "battery_latch",
+     "on": "battery_tray",
+     "from": "+y"
+    },
+    {
+     "add": "latch_screw",
+     "on": "battery_latch",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Lower the tower into the frame",
+   "note": "Get someone to help. Come down 5 mm to the left, then slide right, so the lift shaft enters its bearing and the stop post enters the curved slot.",
+   "moves": [
+    {
+     "add": "tower_right",
+     "on": "belly",
+     "from": "+z",
+     "slide": [
+      -5,
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "bar_bolt_right",
+      "mid_bar_bolt_right"
+     ],
+     "on": "side_right",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Screw the low brackets down",
+   "note": "Use the short end of a hex key. Two M3 x 6 screws go through the belly plate into slot nuts in the bar below.",
+   "moves": [
+    {
+     "add": "bracket_1_top",
+     "on": "bracket_1",
+     "from": "+y",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      28
+     ]
+    },
+    {
+     "add": "bracket_6_top",
+     "on": "bracket_6",
+     "from": "+y",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Close the frame with the left side",
+   "note": "Start every shaft and crossbar before you tighten anything.",
+   "moves": [
+    {
+     "add": "side_left",
+     "on": "crossbar_1",
+     "from": "-x"
+    },
+    {
+     "add": "rail_bolts_left",
+     "on": "rail_left_in",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "bar_bolt_left",
+      "mid_bar_bolt_left"
+     ],
+     "on": "side_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the short bars to the inner rails",
+   "note": "Three a side. Each screw goes up through the rail's top into a slot nut.",
+   "moves": [
+    {
+     "add": [
+      "bridge_right_1",
+      "bridge_right_2",
+      "bridge_right_3"
+     ],
+     "on": "rail_right_in",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "bridge_bolt_right_1a",
+      "bridge_bolt_right_2a",
+      "bridge_bolt_right_3a"
+     ],
+     "on": "rail_right_in",
+     "from": "+x",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      -10
+     ]
+    },
+    {
+     "add": [
+      "bridge_left_1",
+      "bridge_left_2",
+      "bridge_left_3"
+     ],
+     "on": "rail_left_in",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "bridge_bolt_left_1a",
+      "bridge_bolt_left_2a",
+      "bridge_bolt_left_3a"
+     ],
+     "on": "rail_left_in",
+     "from": "-x",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      -10
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the front wheel drives",
+   "note": "The short shafts slide into the front motors. The axles rest in the inner bearings.",
+   "moves": [
+    {
+     "add": "stub_front_right",
+     "on": "motor_front_right",
+     "from": "+x"
+    },
+    {
+     "add": "pulley_b_front_right",
+     "on": "stub_front_right",
+     "from": "+x"
+    },
+    {
+     "add": "axle_front_right",
+     "on": "rail_right_in",
+     "from": "+x"
+    },
+    {
+     "add": "pulley_a_front_right",
+     "on": "axle_front_right",
+     "from": "+x"
+    },
+    {
+     "add": "belt_front_right",
+     "on": "pulley_a_front_right",
+     "from": "+x"
+    },
+    {
+     "add": "stub_front_left",
+     "on": "motor_front_left",
+     "from": "-x"
+    },
+    {
+     "add": "pulley_b_front_left",
+     "on": "stub_front_left",
+     "from": "-x"
+    },
+    {
+     "add": "axle_front_left",
+     "on": "rail_left_in",
+     "from": "-x"
+    },
+    {
+     "add": "pulley_a_front_left",
+     "on": "axle_front_left",
+     "from": "-x"
+    },
+    {
+     "add": "belt_front_left",
+     "on": "pulley_a_front_left",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Slide the back axles into the motors",
+   "note": "Push each about 18 mm into the gearbox, then lock it with shaft collars.",
+   "moves": [
+    {
+     "add": "axle_back_right",
+     "on": "motor_back_right",
+     "from": "+x"
+    },
+    {
+     "add": "axle_back_left",
+     "on": "motor_back_left",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Slide on the mecanum wheels",
+   "note": "Seen from above, the top rollers should make an X. Swap wheels until they do.",
+   "moves": [
+    {
+     "add": [
+      "hub_front_right",
+      "rollers_front_right"
+     ],
+     "on": "axle_front_right",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "hub_back_right",
+      "rollers_back_right"
+     ],
+     "on": "axle_back_right",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "hub_front_left",
+      "rollers_front_left"
+     ],
+     "on": "axle_front_left",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "hub_back_left",
+      "rollers_back_left"
+     ],
+     "on": "axle_back_left",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the outer rails",
+   "note": "Press in the bearings, then slide each rail over its two axles.",
+   "moves": [
+    {
+     "add": [
+      "bearing_1",
+      "bearing_3"
+     ],
+     "on": "rail_right_out",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "rail_right_out",
+     "on": "axle_front_right",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "bearing_7",
+      "bearing_9"
+     ],
+     "on": "rail_left_out",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "rail_left_out",
+     "on": "axle_front_left",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the short bars to the outer rails",
+   "note": "Reach in from the rail's ends. Spin each wheel afterward, and loosen a bar if one binds.",
+   "moves": [
+    {
+     "add": [
+      "bridge_bolt_right_1b",
+      "bridge_bolt_right_2b"
+     ],
+     "on": "rail_right_out",
+     "from": "-y",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      -10
+     ]
+    },
+    {
+     "add": "bridge_bolt_right_3b",
+     "on": "rail_right_out",
+     "from": "+y",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      -10
+     ]
+    },
+    {
+     "add": [
+      "bridge_bolt_left_1b",
+      "bridge_bolt_left_2b"
+     ],
+     "on": "rail_left_out",
+     "from": "-y",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      -10
+     ]
+    },
+    {
+     "add": "bridge_bolt_left_3b",
+     "on": "rail_left_out",
+     "from": "+y",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      -10
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bolt the ring bearing to the deck",
+   "note": "Its outer ring takes four M3 x 10 screws from below. The inner ring must turn without rubbing the deck.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "race_outer",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "race_inner",
+     "on": "race_outer",
+     "from": "+z"
+    },
+    {
+     "on": "deck",
+     "up": "-z"
+    },
+    {
+     "add": "race_outer_bolts",
+     "on": "deck",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt in the two end stops",
+   "note": "Print these with 6 walls and 80% infill. They take the hit if the turret overruns.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "stop_1",
+      "stop_2"
+     ],
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "on": "deck",
+     "up": "-z"
+    },
+    {
+     "add": "stop_bolts",
+     "on": "deck",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Mount the turret motor",
+   "note": "The Core Hex hangs under the deck. Its four screws go in from above, before the gear covers them.",
+   "moves": [
+    {
+     "add": "turret_motor",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "turret_motor_bolts",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "pinion_bearing",
+     "on": "deck",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Screw the lug under the turntable",
+   "note": "This block hits the end stops, so the turret can turn only {120 deg as angle} each way.",
+   "moves": [
+    {
+     "on": "turntable",
+     "up": "-z"
+    },
+    {
+     "add": "stop_lug",
+     "on": "turntable",
+     "from": "-z"
+    },
+    {
+     "on": "turntable",
+     "up": "+z"
+    },
+    {
+     "add": "stop_lug_bolts",
+     "on": "turntable",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Stack the ring gear and turntable",
+   "note": "Lay both gear halves on the inner ring, seams touching. Keep the lug at the front, then drive six M3 x 16 screws into the inner ring.",
+   "moves": [
+    {
+     "add": [
+      "ring_gear_right",
+      "ring_gear_left"
+     ],
+     "on": "race_inner",
+     "from": "+z"
+    },
+    {
+     "add": "turntable",
+     "on": "ring_gear_right",
+     "from": "+z"
+    },
+    {
+     "add": "turntable_bolts",
+     "on": "turntable",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Drop in the turret pinion",
+   "note": "Push the short shaft into the motor, then slide the pinion down it until it meshes. The cover holds it there.",
+   "moves": [
+    {
+     "add": "turret_shaft",
+     "on": "turret_motor",
+     "from": "+z"
+    },
+    {
+     "add": "turret_pinion",
+     "on": "turret_shaft",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw four angles to the turntable",
+   "note": "Do this before the launcher goes on, because its belt cover blocks these screws later.",
+   "moves": [
+    {
+     "add": [
+      "turret_foot_right",
+      "turret_heel_right",
+      "turret_foot_left",
+      "turret_heel_left"
+     ],
+     "on": "turntable",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "turret_foot_right_top",
+      "turret_heel_right_top",
+      "turret_foot_left_top",
+      "turret_heel_left_top"
+     ],
+     "on": "turntable",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide the gear covers in",
+   "note": "Push each half in from its side, since its lip reaches over the gear. Then fit the pinion cover from above. Lock nuts go under the deck.",
+   "moves": [
+    {
+     "add": "shroud_right",
+     "on": "deck",
+     "from": [
+      0.8207,
+      0.5714,
+      0
+     ]
+    },
+    {
+     "add": "shroud_left",
+     "on": "deck",
+     "from": [
+      -0.8207,
+      -0.5714,
+      0
+     ]
+    },
+    {
+     "add": "pinion_cover",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "pinion_cover_bolts",
+     "on": "pinion_cover",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the covers and deck brackets",
+   "note": "Turn the deck over. Six M3 x 8 screws hold the covers. Four brackets need lock nuts on top.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "-z"
+    },
+    {
+     "add": "shroud_bolts",
+     "on": "deck",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "bracket_4",
+      "bracket_5",
+      "bracket_9",
+      "bracket_10"
+     ],
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "bracket_4_top",
+      "bracket_5_top",
+      "bracket_9_top",
+      "bracket_10_top"
+     ],
+     "on": "deck",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Turn the turret by hand",
+   "note": "It must swing stop to stop without scraping. If a gear cover rubs, sand it before you go on.",
+   "show": [
+    "turntable",
+    "shroud_right",
+    "shroud_left",
+    "turret_pinion"
+   ]
+  },
+  {
+   "title": "Set the deck on the tower",
+   "note": "The four brackets slide down outside the tower plates. Fix each with one M3 x 8 screw and a lock nut inside.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "deck",
+     "on": "tower_right",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "bracket_4_side",
+      "bracket_5_side"
+     ],
+     "on": "tower_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "bracket_9_side",
+      "bracket_10_side"
+     ],
+     "on": "tower_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Press bearings into the launcher plates",
+   "note": "One each, from the outside.",
+   "moves": [
+    {
+     "on": "launcher_left",
+     "up": "-x"
+    },
+    {
+     "add": "fly_bearing_2",
+     "on": "launcher_left",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "on": "launcher_right",
+     "up": "+x"
+    },
+    {
+     "add": "fly_bearing_1",
+     "on": "launcher_right",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Join the back strips to their clamp",
+   "note": "Bolt or epoxy the foot against the curved face. Let glue cure overnight.",
+   "moves": [
+    {
+     "add": "back_strips",
+     "on": "strip_clamp",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Join the hood strips to the hood",
+   "note": "Fix only the foot. The long ends must stay free to spring.",
+   "moves": [
+    {
+     "add": "hood_strips",
+     "on": "hood",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Stand the guard and clamp up",
+   "note": "Add the long spacer too. Five M3 x 8 screws go in from outside the left plate.",
+   "moves": [
+    {
+     "on": "launcher_left",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "strip_clamp",
+      "flywheel_guard",
+      "spacer_top"
+     ],
+     "on": "launcher_left",
+     "from": "+x"
+    },
+    {
+     "on": "launcher_left",
+     "up": "-x"
+    },
+    {
+     "add": "spacer_bolts_left",
+     "on": "launcher_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the flywheel and its shaft",
+   "note": "Lock both wheels with shaft collars and threadlocker, since this shaft spins fastest.",
+   "moves": [
+    {
+     "on": "launcher_left",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "flywheel_1",
+      "flywheel_2"
+     ],
+     "on": "fly_shaft",
+     "from": "+x"
+    },
+    {
+     "add": "fly_shaft",
+     "on": "launcher_left",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Set the hood in place",
+   "note": "Put two M3 x 12 screws through the left plate's arcs, just loose enough for the hood to turn.",
+   "moves": [
+    {
+     "add": "hood",
+     "on": "launcher_left",
+     "from": "+x"
+    },
+    {
+     "add": "hood_screws_left",
+     "on": "hood",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Build the flywheel drive",
+   "note": "Lay both pulleys and the belt in the cover. Two M3 screws hold the motor.",
+   "moves": [
+    {
+     "add": "fly_motor",
+     "on": "fly_cover",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "fly_motor_bolt_a",
+      "fly_motor_bolt_b"
+     ],
+     "on": "fly_cover",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "motor_pulley",
+     "on": "fly_motor",
+     "from": "-x"
+    },
+    {
+     "add": "fly_belt",
+     "on": "motor_pulley",
+     "from": "-x"
+    },
+    {
+     "add": "fly_pulley",
+     "on": "fly_belt",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the belt cover and hood servo",
+   "note": "All their screws go in from inside the plate. The servo's four need lock nuts.",
+   "moves": [
+    {
+     "on": "launcher_right",
+     "up": "-x"
+    },
+    {
+     "add": [
+      "fly_cover",
+      "servo_block"
+     ],
+     "on": "launcher_right",
+     "from": "+x"
+    },
+    {
+     "add": "hood_servo",
+     "on": "servo_block",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "fly_cover_bolts",
+      "hood_servo_bolts"
+     ],
+     "on": "launcher_right",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "pinion",
+     "on": "hood_servo",
+     "from": "-x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Close the launcher",
+   "note": "Center the servo and set the hood mid-travel. Guide the shaft through its bearing and pulley as the plate goes down.",
+   "moves": [
+    {
+     "on": "launcher_left",
+     "up": "+x"
+    },
+    {
+     "add": "launcher_right",
+     "on": "flywheel_guard",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Screw the right launcher plate on",
+   "note": "Five M3 x 8 screws, then two M3 x 12 through the arcs into the hood. Spin the flywheel by hand to check it.",
+   "moves": [
+    {
+     "add": [
+      "spacer_bolts_right",
+      "hood_screws"
+     ],
+     "on": "launcher_right",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Add the camera",
+   "note": "Tape or screw the camera to its mount. It looks forward and {camera_mount.tilt as angle} up, to see the tags on the HIVE.",
+   "moves": [
+    {
+     "add": "camera",
+     "on": "camera_mount",
+     "from": "-y"
+    },
+    {
+     "add": "camera_mount",
+     "on": "launcher_left",
+     "from": "-x"
+    },
+    {
+     "add": "camera_bolts",
+     "on": "camera_mount",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Lower the launcher onto the turntable",
+   "note": "It drops between the four angles. Six screws go in from the sides, with lock nuts inside.",
+   "moves": [
+    {
+     "on": "launcher_left",
+     "up": "+z"
+    },
+    {
+     "add": "launcher_right",
+     "on": "turntable",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "turret_foot_right_side",
+      "turret_heel_right_side"
+     ],
+     "on": "launcher_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "turret_foot_left_side",
+      "turret_heel_left_side"
+     ],
+     "on": "launcher_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Glue your team number on the signs",
+   "note": "Print your own digits in white in place of the zeros. Check the current manual for sizes and colors.",
+   "moves": [
+    {
+     "add": [
+      "digit_right_1",
+      "digit_right_2",
+      "digit_right_3",
+      "digit_right_4",
+      "digit_right_5"
+     ],
+     "on": "sign_right",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "digit_left_1",
+      "digit_left_2",
+      "digit_left_3",
+      "digit_left_4",
+      "digit_left_5"
+     ],
+     "on": "sign_left",
+     "from": "-x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw on the signs",
+   "note": "Two M3 x 10 screws each, with lock nuts inside.",
+   "moves": [
+    {
+     "add": "sign_right",
+     "on": "side_right",
+     "from": "+x"
+    },
+    {
+     "add": "sign_bolts_right",
+     "on": "sign_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "sign_left",
+     "on": "side_left",
+     "from": "-x"
+    },
+    {
+     "add": "sign_bolts_left",
+     "on": "sign_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the power switch",
+   "note": "Fix it to the back crossbar with its own bracket, where you can reach it fast.",
+   "moves": [
+    {
+     "add": "power_switch",
+     "on": "crossbar_6",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Join the two hubs",
+   "note": "Keep the battery out. Run one power cable and one RS485 cable between the hubs.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.6,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "control_hub",
+      54.0,
+      42,
+      26
+     ],
+     "to": [
+      "expansion_hub",
+      -54.0,
+      42,
+      26
+     ]
+    },
+    {
+     "color": [
+      "white"
+     ],
+     "d": 1.4,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "control_hub",
+      38.6,
+      42,
+      26
+     ],
+     "to": [
+      "expansion_hub",
+      -38.6,
+      42,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the left motors",
+   "note": "Front and back drive, lift, then turret, into the Control Hub's motor ports 0 to 3. Add each encoder cable, and label both ends.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.6,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "motor_front_left",
+     "to": [
+      "control_hub",
+      -38.6,
+      -42,
+      26
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.6,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "motor_back_left",
+     "to": [
+      "control_hub",
+      -23.1,
+      -42,
+      26
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.6,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "lift_motor",
+     "to": [
+      "control_hub",
+      -7.7,
+      -42,
+      26
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.6,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "turret_motor",
+     "to": [
+      "control_hub",
+      -54.0,
+      -42,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the right motors and kicker",
+   "note": "Front and back drive go to the Expansion Hub's motor ports 0 and 1. The kicker servo goes to its servo port 0.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.6,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "motor_front_right",
+     "to": [
+      "expansion_hub",
+      -38.6,
+      -42,
+      26
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.6,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "motor_back_right",
+     "to": [
+      "expansion_hub",
+      -23.1,
+      -42,
+      26
+     ]
+    },
+    {
+     "color": [
+      "orange",
+      "red",
+      "brown"
+     ],
+     "d": 1.2,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "kick_servo",
+     "to": [
+      "expansion_hub",
+      38.6,
+      -42,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the turret with a loose loop",
+   "note": "Tie the flywheel, hood servo and camera cables to the back of the launcher, then to the back of the deck. Leave about 300 mm loose between.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.6,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "fly_motor",
+     "to": [
+      "expansion_hub",
+      -7.7,
+      -42,
+      26
+     ],
+     "via": [
+      [
+       20,
+       140,
+       254
+      ],
+      [
+       20,
+       224,
+       236
+      ]
+     ]
+    },
+    {
+     "color": [
+      "orange",
+      "red",
+      "brown"
+     ],
+     "d": 1.2,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "hood_servo",
+     "to": [
+      "expansion_hub",
+      54.0,
+      -42,
+      26
+     ],
+     "via": [
+      [
+       8,
+       140,
+       254
+      ],
+      [
+       8,
+       224,
+       236
+      ]
+     ]
+    },
+    {
+     "color": [
+      "black"
+     ],
+     "d": 2.2,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "camera",
+     "to": [
+      "control_hub",
+      7.7,
+      42,
+      26
+     ],
+     "via": [
+      [
+       -20,
+       140,
+       254
+      ],
+      [
+       -20,
+       224,
+       236
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Check the loop at both stops",
+   "note": "With power off, turn the turret fully each way. The cables must not pull tight, or catch on the motor, belts or gear covers.",
+   "show": [
+    "turntable",
+    "launcher_right",
+    "deck"
+   ]
+  },
+  {
+   "title": "Wire the switch, then the battery",
+   "note": "Run the switch to the Control Hub's power input. Lift the latch, slide the battery in from the back, and plug it into the switch.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "battery_tray",
+     "from": "+y"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 2.2,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "power_switch",
+     "to": [
+      "control_hub",
+      -54.0,
+      42,
+      26
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 2.2,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": "battery",
+     "to": "power_switch"
+    }
+   ]
+  },
+  {
+   "title": "Test one motor at a time",
+   "note": "Raise the wheels off the floor and wear eye protection. Keep hands, hair and sleeves away. Switch off and unplug before you touch any moving part.",
+   "show": [
+    "fly_cover",
+    "flywheel_guard",
+    "lift_cover",
+    "shroud_right"
+   ]
+  },
+  {
+   "title": "Set the code limits before driving",
+   "note": "Stop the turret in code at 110° each way, before its hard stops. Stop the flap wheels whenever the kicker is up, or a second ball can jam.",
+   "show": [
+    "turntable",
+    "kicker",
+    "flap_high_1"
+   ]
+  }
+ ]
+}

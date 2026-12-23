@@ -1,0 +1,15 @@
+partdown 2
+part "Strip clamp" {
+  material "PETG"
+  color "#f5a51c"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 103.6 "Width"
+  // Holds the foot of the back strips and ties the launcher plates together
+  sketch plan on yz { clamp = rect(12, 14, center: [133, -50], corner: 1) }
+  clamp = extrude(plan, width, both: true)
+  screws = hole(clamp.end, at: [[52, 133, -53.5], [52, 133, -46.5]], d: 2.6, depth: 14)
+  other_screws = hole(clamp.start, at: [[-52, 133, -53.5], [-52, 133, -46.5]], d: 2.6, depth: 14)
+  frame print_bed = place(clamp.side(clamp.bottom), at: [0, 0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}
